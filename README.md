@@ -14,3 +14,5 @@ node sync.mjs <folder with 01-received.gif, 02-fine.gif, …>
 ```
 
 The desktop part asks for `server-write`, which it needs to send a sticker with one click.
+
+Design files (demo, screenshots) are in `Designs/personal/opencode-stickers/`; the stickers themselves are made in `Designs/personal/mjshao-identity/stickers/`.
