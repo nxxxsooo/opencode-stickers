@@ -1,11 +1,7 @@
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@eb49f75e4352f18a9f31f5936269b6638b0ac41b/docs/icon.svg" alt="图标：戴圆眼镜、微笑、揭起一角的橙色贴纸" width="96">
-</p>
-
-<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-light.png" alt="表情面板：戴蓝毛线帽和黑框眼镜的圆脑袋小人，大多举着写了字的牌子，按工具、沟通分组排开" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@72a1c04e1aab3301cd97cd4fc558f9e975b95cfb/docs/readme-zh-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@72a1c04e1aab3301cd97cd4fc558f9e975b95cfb/docs/readme-zh-light.png" alt="opencode-stickers：给编程助手发个表情，它就照着做。下面是一排七个表情，都是戴蓝毛线帽和黑框眼镜的圆脑袋小人" width="100%">
   </picture>
 </p>
 
@@ -18,6 +14,13 @@
 67 个动态表情，用在 OpenCode 桌面版里，主角是 [mjshao.fun](https://mjshao.fun/identity) 的不倒翁小人。
 
 [安装](#install) · [它们能干什么](#what) · [平时怎么用](#use) · [隐私](#privacy) · [自己改](#change)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-light.png" alt="表情面板：戴蓝毛线帽和黑框眼镜的圆脑袋小人，大多举着写了字的牌子，按工具、沟通分组排开" width="720">
+  </picture>
+</p>
 
 <a id="install"></a>
 

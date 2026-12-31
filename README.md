@@ -1,11 +1,7 @@
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@eb49f75e4352f18a9f31f5936269b6638b0ac41b/docs/icon.svg" alt="The icon: an orange sticker with round glasses, a smile and a peeling corner" width="96">
-</p>
-
-<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-light.png" alt="The sticker picker: rows of a round character in a blue knitted hat and black glasses, most of them holding a sign with a Chinese word, under the headings for tools and talk" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@72a1c04e1aab3301cd97cd4fc558f9e975b95cfb/docs/readme-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@72a1c04e1aab3301cd97cd4fc558f9e975b95cfb/docs/readme-light.png" alt="opencode-stickers: send your coding agent a sticker, and it does what the sticker says. Below, seven stickers of a round character in a blue knitted hat and black glasses" width="100%">
   </picture>
 </p>
 
@@ -18,6 +14,13 @@ Send your coding agent a sticker, and it does what the sticker says. It sends st
 67 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
 
 [Install](#install) · [What they do](#what) · [Everyday use](#use) · [Privacy](#privacy) · [Change them](#change)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-light.png" alt="The sticker picker: rows of a round character in a blue knitted hat and black glasses, most of them holding a sign with a Chinese word, under the headings for tools and talk" width="720">
+  </picture>
+</p>
 
 <a id="install"></a>
 
