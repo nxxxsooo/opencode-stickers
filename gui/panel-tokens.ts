@@ -7,7 +7,9 @@ export const color = {
   hover: "surface-hover",
   press: "surface-press",
   focus: "border-focus",
-  heading: "text-base", // 分组小标题。不用 text-weak：11pt 小字在三成多的主题里不够清楚
+  // 分组的小彩牌，像表情里的牌子；用主题的头像色，换主题跟着变
+  group: { starred: "avatar-yellow", tool: "avatar-green", talk: "avatar-orange", mood: "avatar-pink", folded: "avatar-cyan" },
+  onGroup: "text-strong", // 浅色主题是墨字，深色主题是白字
   label: "text-base", // 表情名
   meaning: "text-base", // 底栏里的含义
   starOn: "status-warning",
@@ -24,9 +26,14 @@ export const size = {
   panelPad: 8,
   panelRadius: 12,
   borderWidth: 1,
-  scrollMax: 404, // 表情区最高，超过就滚动；底栏不滚
-  headingPadX: 6,
-  headingPadTop: 6,
+  scrollMax: 436, // 表情区最高，超过就滚动；底栏不滚。「全部」刚好露出「更多」的牌子
+  signInset: 13, // 和表情里的牌子左边对齐
+  signTop: 6,
+  signBottom: 2,
+  signPadX: 7,
+  signPadY: 1,
+  signRadius: 5,
+  signTilt: -2, // 度
   bar: 44, // 底栏高
   barPadX: 8,
   barGap: 12,
@@ -38,7 +45,7 @@ export const width = size.cell * size.columns + size.panelPad * 2 + size.borderW
 
 export const font = {
   label: { size: 11, lineHeight: 15 },
-  heading: { size: 11, lineHeight: 15, weight: 600 },
+  heading: { size: 11, lineHeight: 15, weight: 700 },
   meaning: { size: 12, lineHeight: 16 },
 } as const
 

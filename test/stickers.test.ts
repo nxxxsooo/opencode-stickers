@@ -27,7 +27,7 @@ test("the instruction explains the tool and talk stickers and offers the assista
 })
 
 test("home leads with the starred ones in the order they were added", () => {
-  expect(sections("home", []).map(({ id, title }) => [id, title])).toEqual([["tool", undefined]])
+  expect(sections("home", []).map(({ id, title }) => [id, title])).toEqual([["tool", "工具"]])
   const stars = ["doge", "gone", "save"].reduce(toggled, [] as string[])
   const [starred, tool] = sections("home", stars)
   expect(starred?.items.map(({ name }) => name)).toEqual(["doge", "save"])

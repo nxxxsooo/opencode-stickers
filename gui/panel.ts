@@ -1,6 +1,6 @@
 import ui from "@opencode/ui"
 import { color, font, size, text, width } from "./panel-tokens"
-import { sections, src, stickers, toggled, type Sticker, type Tab } from "./stickers"
+import { sections, src, stickers, toggled, type Section, type Sticker, type Tab } from "./stickers"
 
 export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId?: string) => Promise<void>) {
   const Popover = ctx.GetService("Popover")
@@ -22,7 +22,7 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
     if (picked) toggle(name)
   }
 
-  function cell(view: View, sticker: Sticker, group: string, sessionId?: string) {
+  function cell(view: View, sticker: Sticker, group: Section["id"], sessionId?: string) {
     const { name, word, meaning } = sticker
     const key = `${group}:${name}`
     const starred = stars.Get().includes(name)
@@ -60,7 +60,9 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
     width,
     render: (view, props) => ui.frame({ direction: "col", w: width, radius: size.panelRadius, clip: size.panelRadius, fill: color.panel, border: color.border, borderWidth: size.borderWidth }, [
       ui.col({ key: `list-${tab.Get()}`, maxH: size.scrollMax, scrollY: true, pad: size.panelPad }, sections(tab.Get(), stars.Get()).flatMap(({ id, title, items }, index) => [
-        title ? ui.row({ px: size.headingPadX, pt: index ? size.headingPadTop : 0 }, [ui.text(title, { ...font.heading, color: color.heading })]) : null,
+        ui.row({ pl: size.signInset, pt: index ? size.signTop : 0, pb: size.signBottom }, [
+          ui.row({ px: size.signPadX, py: size.signPadY, radius: size.signRadius, rotate: size.signTilt, fill: color.group[id] }, [ui.text(title, { ...font.heading, color: color.onGroup })]),
+        ]),
         ui.row({ wrap: true }, items.map(sticker => cell(view, sticker, id, props.data?.sessionId))),
       ])),
       ui.box({ h: size.borderWidth, fill: color.border }),

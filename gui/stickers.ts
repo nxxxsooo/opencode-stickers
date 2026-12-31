@@ -55,7 +55,7 @@ export const stickers: Sticker[] = [
 ]
 
 export type Tab = (typeof text.tabs)[number][0]
-export type Section = { id: string; title?: string; items: Sticker[] }
+export type Section = { id: Sticker["layer"] | "starred"; title: string; items: Sticker[] }
 
 export const src = (name: string) => `images/${name}.gif`
 
@@ -69,11 +69,12 @@ export const fence = (word: string) => `\`\`\`sticker\n${word}\n\`\`\``
 export const toggled = (stars: string[], name: string) => stars.includes(name) ? stars.filter(star => star !== name) : [...stars, name]
 
 export function sections(tab: Tab, stars: string[]): Section[] {
-  const layer = (id: Sticker["layer"], title?: string) => ({ id, title, items: stickers.filter(sticker => sticker.layer === id) })
+  const layer = (id: Sticker["layer"], title: string) => ({ id, title, items: stickers.filter(sticker => sticker.layer === id) })
   const more = layer("folded", text.more)
-  if (tab === "talk") return [layer("talk")]
-  if (tab === "mood") return [layer("mood"), more]
+  if (tab === "talk") return [layer("talk", text.layers.talk)]
+  if (tab === "mood") return [layer("mood", text.layers.mood), more]
   if (tab === "all") return [layer("tool", text.layers.tool), layer("talk", text.layers.talk), layer("mood", text.layers.mood), more]
   const starred = stars.flatMap(star => stickers.find(({ name }) => name === star) ?? [])
-  return starred.length ? [{ id: "starred", title: text.starred, items: starred }, layer("tool", text.layers.tool)] : [layer("tool")]
+  const tool = layer("tool", text.layers.tool)
+  return starred.length ? [{ id: "starred", title: text.starred, items: starred }, tool] : [tool]
 }
