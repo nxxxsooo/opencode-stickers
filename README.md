@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@eb49f75e4352f18a9f31f5936269b6638b0ac41b/docs/icon.svg" alt="The icon: an orange sticker with round glasses, a smile and a peeling corner" width="96">
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-dark.png">
     <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-light.png" alt="The sticker picker: rows of a round character in a blue knitted hat and black glasses, most of them holding a sign with a Chinese word, under the headings for tools and talk" width="720">
