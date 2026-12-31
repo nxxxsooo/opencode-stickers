@@ -1,8 +1,8 @@
 import { text } from "./panel-tokens.ts"
 
-export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string }
+export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; presence?: true }
 
-/** In picker order. Folded ones wait under 更多. The meaning is what a sticker tells the assistant. Files: images/<name>.gif, copied in by sync.mjs. */
+/** In picker order. Folded ones wait under 更多. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. Presence ones say whether the user is around. Files: images/<name>.gif, copied in by sync.mjs. */
 export const stickers: Sticker[] = [
   { name: "ok", word: "OK", layer: "tool", meaning: "同意，按你刚说的做" },
   { name: "approve", word: "可以", layer: "tool", meaning: "批准，直接动手" },
@@ -20,6 +20,14 @@ export const stickers: Sticker[] = [
   { name: "handoff", word: "交接", layer: "tool", meaning: "把讨论整理成能贴到别处的一段，同 /context" },
   { name: "dev", word: "Dev 版", layer: "tool", meaning: "开个开发版给我试，不动我在用的" },
   { name: "sudo", word: "sudo", layer: "tool", meaning: "只批准你刚列出的那条命令，用一次就失效" },
+  { name: "nevermind", word: "不用了", layer: "tool", meaning: "刚说的那件事不用做了，其他照旧" },
+  { name: "drop", word: "放弃", layer: "tool", meaning: "这个方向不做了，停下；已做的留着，别删" },
+  { name: "thisone", word: "这个好", layer: "tool", meaning: "就用刚给的这版，接着往下做", detail: "就用刚给的这版接着做；如果并排给了几个、分不清是哪个，先用一句话问" },
+  { name: "previous", word: "上一个好", layer: "tool", meaning: "回到上一版接着做，这版存档不删" },
+  { name: "another", word: "换一个", layer: "tool", meaning: "这版不要，换个思路再出一版", detail: "这版不要，换个思路再出一版，不是把同一步重跑" },
+  { name: "variants", word: "多做几个", layer: "tool", meaning: "方向可以，再出几版并排给我挑", detail: "方向可以，再出几版不一样的，并排给我挑" },
+  { name: "mydone", word: "我弄好了", layer: "tool", meaning: "我这边做完了，你去查，然后接着做", detail: "我这边做完了，你先去核实，再接着做" },
+  { name: "delegate", word: "派活", layer: "tool", meaning: "把活分给其他 agent，同 /delegate" },
   { name: "hold", word: "让我想想", layer: "talk", meaning: "先别动，等我回复" },
   { name: "received", word: "收到", layer: "talk", meaning: "知道了，不用再做什么" },
   { name: "get", word: "GET", layer: "talk", meaning: "看懂了，学到了" },
@@ -28,6 +36,10 @@ export const stickers: Sticker[] = [
   { name: "thanks", word: "谢谢", layer: "talk", meaning: "谢谢" },
   { name: "like", word: "点赞", layer: "talk", meaning: "做得好" },
   { name: "jiayou", word: "加油", layer: "talk", meaning: "鼓励一下" },
+  { name: "sleep", word: "去睡了", layer: "talk", presence: true, meaning: "能做的都做完，早上给我一份结果" },
+  { name: "meeting", word: "开会去", layer: "talk", presence: true, meaning: "接着做，别弹窗出声；要我定的攒着" },
+  { name: "yourcall", word: "你自己来", layer: "talk", presence: true, meaning: "我离开一会，小事按推荐的选，记下来" },
+  { name: "back", word: "我回来了", layer: "talk", presence: true, meaning: "说说我走后做了什么、哪些等我定", detail: "说说我走后做了什么、现在到哪了、哪些等我定" },
   { name: "flower", word: "小红花", layer: "mood" },
   { name: "six", word: "666", layer: "mood" },
   { name: "offwork", word: "下班", layer: "mood" },

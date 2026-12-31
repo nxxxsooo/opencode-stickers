@@ -1,14 +1,18 @@
-import { fence, stickers } from "../gui/stickers.ts"
+import { fence, stickers, type Sticker } from "../gui/stickers.ts"
 
-const lines = (layer: "tool" | "talk") => stickers.filter(sticker => sticker.layer === layer).map(({ word, meaning }) => `- ${word}：${meaning}`).join("\n")
-const yours = stickers.filter(({ name, layer }) => (layer !== "tool" && name !== "speechless") || name === "ok").map(({ word }) => word)
+const lines = (items: Sticker[]) => items.map(({ word, meaning, detail }) => `- ${word}：${detail ?? meaning}`).join("\n")
+const yours = stickers.filter(({ name, layer, presence }) => (layer !== "tool" && !presence && name !== "speechless") || name === "ok").map(({ word }) => word)
 export const instruction = `The user can send and see animated stickers. A user message that is only a \`\`\`sticker block is a sticker, holding one word.
 
 These ask you to do something. Do it, as if they had typed what it means; it is about what was just said or done here. When nothing here fits it, ask in one line:
-${lines("tool")}
+${lines(stickers.filter(({ layer }) => layer === "tool"))}
 
 These are replies. Take them as they would mean them in a chat, and keep the answer short:
-${lines("talk")}
+${lines(stickers.filter(({ layer, presence }) => layer === "talk" && !presence))}
+
+These say whether the user is around:
+${lines(stickers.filter(({ presence }) => presence))}
+After 去睡了, 开会去 or 你自己来 the user is away: carry on with the work and do not stop to wait for an answer. Settle small choices the way you would recommend and note them down. Being away approves nothing extra: sending messages as the user, spending money, deleting things and publishing still need their own yes. Prepare those, leave them for the user's return, and go on with something else.
 
 Any other word is a mood: answer it briefly, as in a chat.
 
