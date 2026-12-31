@@ -11,7 +11,7 @@ English · [简体中文](README.zh-CN.md)
 
 Send your coding agent a sticker, and it does what the sticker says. It sends stickers back.
 
-65 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
+67 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
 
 [Install](#install) · [What they do](#what) · [Everyday use](#use) · [Privacy](#privacy) · [Change them](#change)
 
@@ -19,7 +19,7 @@ Send your coding agent a sticker, and it does what the sticker says. It sends st
 
 ## Install
 
-You need the OpenCode desktop app and OpenCode 2.7. It is made and tried on a Mac; Windows and Linux are untried. The stickers take about 22 MB.
+You need the OpenCode desktop app and OpenCode 2.7. It is made and tried on a Mac; Windows and Linux are untried. The stickers take about 24 MB.
 
 1. Add the plugin:
 
@@ -46,7 +46,7 @@ The plugin uses OpenCode's experimental desktop plugin API (contract 1.22), so a
 |---|---|---|
 | 工具 Tools | 继续 go on, 重试 retry, 换一个 try another idea, 上线 deploy | Does it, for whatever you were just talking about |
 | 沟通 Talk | 收到 got it, 让我想想 let me think | Takes it as a reply and answers briefly |
-| | 为什么 why, 讲原理 how it works, 过一遍 walk me through, 教我 teach me | Explains properly and changes nothing |
+| | 为什么 why, 讲原理 how it works, 过一遍 walk me through, 教我 teach me, 怎么办 what should I do | Explains or advises properly and changes nothing |
 | | 开会去 in a meeting, 去睡了 off to bed, 我回来了 I'm back | Carries on while you are away; publishing, spending, deleting and sending messages as you still wait for your yes |
 | 情绪 Moods | 666, 狗头 doge, 大哭 crying | Answers in kind |
 

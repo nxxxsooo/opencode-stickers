@@ -1,17 +1,18 @@
 import { fence, stickers, type Sticker } from "../gui/stickers.ts"
 
 const lines = (items: Sticker[]) => items.map(({ word, meaning, detail }) => `- ${word}：${detail ?? meaning}`).join("\n")
-const asks = ({ layer, meaning }: Sticker) => layer === "tool" || (layer === "folded" && !!meaning)
-const yours = stickers.filter(sticker => sticker.name === "ok" || (!asks(sticker) && !sticker.about && sticker.name !== "speechless")).map(({ word }) => word)
+const asks = ({ layer, meaning, about }: Sticker) => layer === "tool" || (layer === "folded" && !!meaning && !about)
+const replies = ({ layer, about }: Sticker) => about === "reply" || (layer === "talk" && !about)
+const yours = stickers.filter(sticker => sticker.name === "ok" || (!asks(sticker) && (!sticker.about || sticker.about === "reply") && sticker.name !== "speechless")).map(({ word }) => word)
 export const instruction = `The user can send and see animated stickers. A user message that is only a \`\`\`sticker block is a sticker, holding one word.
 
 These ask you to do something. Do it, as if they had typed what it means; it is about what was just said or done here. When nothing here fits it, ask in one line:
 ${lines(stickers.filter(asks))}
 
 These are replies. Take them as they would mean them in a chat, and keep the answer short:
-${lines(stickers.filter(({ layer, about }) => layer === "talk" && !about))}
+${lines(stickers.filter(replies))}
 
-These ask you to explain what was just said. Answer them properly, at the length the explanation needs. They only ask: change nothing because of them, carry on with any work in hand, and do not read them as an objection to what you did. When it is unclear what they are about, ask in one line:
+These ask you to explain what was just said, or to advise on it. Answer them properly, at the length the answer needs. They only ask: change nothing because of them, carry on with any work in hand, and do not read them as an objection to what you did. When it is unclear what they are about, ask in one line:
 ${lines(stickers.filter(({ about }) => about === "question"))}
 
 These say whether the user is around:

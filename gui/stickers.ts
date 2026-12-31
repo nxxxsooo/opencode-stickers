@@ -1,8 +1,8 @@
 import { text } from "./panel-tokens.ts"
 
-export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; about?: "question" | "presence" }
+export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; about?: "question" | "presence" | "reply" }
 
-/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. About sets apart the talk ones that ask for an explanation or say whether the user is around. Files: images/<name>.gif, copied in by sync.mjs. */
+/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones, unless about says it is a reply. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. About sets apart the talk ones that ask for an explanation or advice, or say whether the user is around. Files: images/<name>.gif, copied in by sync.mjs. */
 export const stickers: Sticker[] = [
   { name: "ok", word: "OK", layer: "tool", meaning: "同意，按你刚说的做" },
   { name: "approve", word: "可以", layer: "tool", meaning: "批准，直接动手" },
@@ -22,20 +22,20 @@ export const stickers: Sticker[] = [
   { name: "eli5", word: "说人话", layer: "tool", meaning: "用大白话把刚才的回复重讲一遍，同 /eli5" },
   { name: "status", word: "进度", layer: "tool", meaning: "现在到哪了，简短说说，不用停" },
   { name: "readback", word: "回读", layer: "tool", meaning: "把写好或发出的东西读回来，逐项核对" },
+  { name: "show", word: "给我看", layer: "tool", meaning: "打开给我看，指出在哪", detail: "别光说，打开真东西给我看，按刚才在聊什么来选：问长什么样，就把网页、HTML 或文件在右边打开，没有页面就截图；要演示，就在页面上慢慢操作一遍；说没看到、在哪儿，就打开到那个位置圈出来。只看，不改东西" },
   { name: "dev", word: "Dev 版", layer: "tool", meaning: "开个开发版给我试，不动我在用的" },
   { name: "install", word: "装", layer: "tool", meaning: "把刚做好或刚说到的装上" },
   { name: "ship", word: "发", layer: "tool", meaning: "发布或发送刚做好的东西；代码走全套，同 /ship", detail: "把刚做好的东西发布或发送出去。是代码或项目改动时，同 /ship：加载 project skill，按它的 ship 流程走完全套（提交、PR、等检查、合并、有版本的就发版、更新本机安装、核对），中间不逐步问。是文章、消息、文件时，走对应的发布或发送流程，发送前该确认的照旧确认" },
   { name: "launch", word: "上线", layer: "tool", meaning: "网站部署到正式环境并核对，同 /ship", detail: "把刚说到的网站或服务部署到正式环境，同 /ship：加载 project skill，按它的 ship 流程走完全套，上线后打开线上页面核对；只管刚说的这一件" },
   { name: "save", word: "保存", layer: "tool", meaning: "收尾存档，同 /save" },
-  { name: "remember", word: "记住", layer: "tool", meaning: "把刚说的规则或事实记到该记的地方，同 /codify" },
   { name: "hold", word: "让我想想", layer: "talk", meaning: "先别动，等我回复" },
   { name: "received", word: "收到", layer: "talk", meaning: "知道了，不用再做什么" },
-  { name: "get", word: "GET", layer: "talk", meaning: "看懂了，学到了" },
   { name: "settled", word: "定了", layer: "talk", meaning: "就按这个，不再改" },
   { name: "done", word: "完成", layer: "talk", meaning: "这件事结束了" },
   { name: "thanks", word: "谢谢", layer: "talk", meaning: "谢谢" },
   { name: "like", word: "点赞", layer: "talk", meaning: "做得好" },
   { name: "jiayou", word: "加油", layer: "talk", meaning: "鼓励一下" },
+  { name: "advise", word: "怎么办", layer: "talk", about: "question", meaning: "给个推荐做法和理由，我点头再动手", detail: "给我出主意：第一句先说推荐做法，再讲理由，然后列一两个备选和各自的代价。只出主意，等我点头再动手" },
   { name: "why", word: "为什么", layer: "talk", about: "question", meaning: "讲刚才那个结论或做法的理由", detail: "讲刚才那个结论或做法的理由，以及没选别的的原因" },
   { name: "how", word: "讲原理", layer: "talk", about: "question", meaning: "讲刚说到的东西怎么运作，配个例子", detail: "讲刚说到的东西是怎么运作的，配一个具体例子" },
   { name: "walk", word: "过一遍", layer: "talk", about: "question", meaning: "从头到尾按顺序走一遍，配流程图", detail: "把刚说的事从头到尾按顺序走一遍，配流程图" },
@@ -53,6 +53,8 @@ export const stickers: Sticker[] = [
   { name: "dizzy", word: "晕", layer: "mood" },
   { name: "crying", word: "大哭", layer: "mood" },
   { name: "handoff", word: "交接", layer: "folded", meaning: "把讨论整理成能贴到别处的一段，同 /context" },
+  { name: "remember", word: "记住", layer: "folded", meaning: "把刚说的规则或事实记到该记的地方，同 /codify" },
+  { name: "get", word: "GET", layer: "folded", about: "reply", meaning: "看懂了，学到了" },
   { name: "great", word: "真棒", layer: "folded" },
   { name: "trophy", word: "冠军", layer: "folded" },
   { name: "cool", word: "酷", layer: "folded" },

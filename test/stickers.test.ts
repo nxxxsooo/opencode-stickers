@@ -22,8 +22,16 @@ test("the instruction explains the tool and talk stickers and offers the assista
     expect(instruction).toContain(`- ${word}：${detail ?? meaning}`)
   }
   const offered = instruction.match(/^Words: (.*)$/m)![1]!.split("、")
-  for (const word of ["OK", "收到", "狗头", "真棒"]) expect(offered).toContain(word)
-  for (const word of ["sudo", "发", "上线", "交接", "为什么", "去睡了", "我回来了", "无语（旧）"]) expect(offered).not.toContain(word)
+  for (const word of ["OK", "收到", "GET", "狗头", "真棒"]) expect(offered).toContain(word)
+  for (const word of ["sudo", "发", "上线", "给我看", "交接", "记住", "怎么办", "为什么", "去睡了", "我回来了", "无语（旧）"]) expect(offered).not.toContain(word)
+})
+
+test("each sticker is explained under the heading that says how to take it", () => {
+  const [asks, replies, questions] = ["These ask you to do something", "These are replies", "These ask you to explain"].map(start => instruction.split("\n\n").find(part => part.startsWith(start))!)
+  for (const word of ["给我看", "交接", "记住"]) expect(asks).toContain(`- ${word}：`)
+  for (const word of ["收到", "GET"]) expect(replies).toContain(`- ${word}：`)
+  for (const word of ["怎么办", "为什么"]) expect(questions).toContain(`- ${word}：`)
+  expect(asks).not.toContain("- GET：")
 })
 
 test("home leads with the starred ones in the order they were added", () => {
