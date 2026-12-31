@@ -17,8 +17,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-light.png" alt="表情面板：戴蓝毛线帽和黑框眼镜的圆脑袋小人，大多举着写了字的牌子，按工具、沟通分组排开" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@104dfac2bb7beb8e60113127ef251f1a4cc6fa13/docs/picker-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@104dfac2bb7beb8e60113127ef251f1a4cc6fa13/docs/picker-light.png" alt="表情面板：戴蓝毛线帽和黑框眼镜的圆脑袋小人，大多举着写了字的牌子，按工具、沟通分组排开" width="720">
   </picture>
 </p>
 
