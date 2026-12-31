@@ -1,4 +1,4 @@
-// Copies the 240 px stickers next to the desktop part: node sync.mjs <folder with 01-received.gif, …>
+// Copies the 240 px stickers next to the desktop part: node sync.mjs <folder with ok.gif, …>
 import { copyFileSync, mkdirSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 const from = process.argv[2]
