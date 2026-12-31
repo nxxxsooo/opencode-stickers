@@ -38,16 +38,22 @@ test("the instruction explains the tool and talk stickers and offers the assista
   }
   const offered = instruction.match(/^Words: (.*)$/m)![1]!.split("、")
   for (const word of ["OK", "收到", "GET", "狗头", "真棒"]) expect(offered).toContain(word)
-  for (const word of ["sudo", "发", "上线", "给我看", "交接", "记住", "怎么办", "为什么", "去睡了", "我回来了", "加上", "快一点", "无语（旧）"]) expect(offered).not.toContain(word)
+  for (const word of ["sudo", "发", "上线", "给我看", "交接", "记住", "怎么办", "为什么", "去睡了", "我回来了", "加上", "快一点", "提交", "无语（旧）"]) expect(offered).not.toContain(word)
 })
 
 test("each sticker is explained under the heading that says how to take it", () => {
   const [asks, replies, questions] = ["These ask you to do something", "These are replies", "These ask you to explain"].map(start => instruction.split("\n\n").find(part => part.startsWith(start))!)
-  for (const word of ["给我看", "交接", "记住", "加上", "快一点", "提 PR", "宣传", "装修"]) expect(asks).toContain(`- ${word}：`)
+  for (const word of ["给我看", "交接", "记住", "加上", "快一点", "提 PR", "宣传", "装修", "提交"]) expect(asks).toContain(`- ${word}：`)
   for (const word of ["收到", "GET"]) expect(replies).toContain(`- ${word}：`)
   for (const word of ["怎么办", "为什么"]) expect(questions).toContain(`- ${word}：`)
   expect(asks).not.toContain("- GET：")
   expect(replies).not.toContain("- 加上：")
+})
+
+test("the repository stickers share one rule for a messy state, and each stops where it says", () => {
+  const rule = instruction.split("\n\n").find(part => part.startsWith("提交, 提 PR, 发 and 上线"))!
+  for (const word of ["提交", "提 PR", "发", "上线"]) expect(instruction).toContain(`- ${word}：`)
+  for (const part of ["commit them first, without asking", "提交 ends at the push", "Never throw changes away", "in plain words"]) expect(rule).toContain(part)
 })
 
 test("the picker leads with the starred ones in the order they were added", () => {
