@@ -35,7 +35,7 @@
    ```
 
 2. 完全退出桌面版再打开，问到 Stickers 时点 **Enable**。
-3. 打开一个会话，点输入框里的笑脸，挑一个表情，点一下就发出去了。
+3. 打开一个会话，点输入框里的贴纸按钮，挑一个表情。输入框空着时，点一下就发出去了。
 
 更新：`opencode plugin update github:nxxxsooo/opencode-stickers`。卸载：`opencode plugin remove github:nxxxsooo/opencode-stickers`。
 
@@ -65,7 +65,7 @@
 
 - 鼠标停在表情上，能看到它会跟 AI 说什么。
 - 右键给表情加星，加了星的排在最前面。要一次加好几个，点「整理星标」。
-- 新会话还没开始时，点表情会先放进输入框。
+- 想让表情和文字一起发，就先打字：输入框里有东西时，点表情会放进输入框，等你按发送一起走。它在输入框里显示成几行文字。新会话还没开始时也是这样。
 - 面板的颜色跟着你的 OpenCode 主题走。图里用的是 [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma)，和这个小人是一套。
 - 在终端里，表情显示成文字。
 
@@ -82,7 +82,7 @@
 把仓库克隆下来，运行 `bun install`，再把文件夹的绝对路径写进 `~/.config/opencode/opencode.jsonc` 的 `plugins`，替换掉装好的那个。
 
 1. 把 GIF 放进 `gui/images/`，文件名就是表情的英文名。`node sync.mjs <文件夹>` 可以整个文件夹拷进来。
-2. 在 `gui/stickers.ts` 里加一行。`meaning` 是面板里的短句；AI 需要更完整的说法时，用 `detail` 代替。面板就按这个顺序排，一排 8 个。
+2. 在 `gui/stickers.ts` 里加一行。`meaning` 是面板里的短句；AI 需要更完整的说法时，用 `detail` 代替。`about` 标出哪些是提问、哪些说你在不在、哪些只是回应。面板就按这个顺序排，一排 8 个。
 3. 运行 `bun test` 和 `bun run typecheck`，再运行 `opencode reload`，在桌面版里点 **Enable**。
 
 ## 许可证
