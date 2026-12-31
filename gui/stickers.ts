@@ -2,7 +2,7 @@ import { text } from "./panel-tokens.ts"
 
 export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; presence?: true }
 
-/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. Presence ones say whether the user is around. Files: images/<name>.gif, copied in by sync.mjs. */
+/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. Presence ones say whether the user is around. Files: images/<name>.gif, copied in by sync.mjs. */
 export const stickers: Sticker[] = [
   { name: "ok", word: "OK", layer: "tool", meaning: "同意，按你刚说的做" },
   { name: "approve", word: "可以", layer: "tool", meaning: "批准，直接动手" },
@@ -25,9 +25,9 @@ export const stickers: Sticker[] = [
   { name: "dev", word: "Dev 版", layer: "tool", meaning: "开个开发版给我试，不动我在用的" },
   { name: "install", word: "装", layer: "tool", meaning: "把刚做好或刚说到的装上" },
   { name: "ship", word: "发", layer: "tool", meaning: "发布或发送刚做好的东西" },
+  { name: "launch", word: "上线", layer: "tool", meaning: "部署到正式环境，上线后打开核对", detail: "把刚说到的网站或服务部署到正式环境，走该项目的发布流程，上线后打开线上页面核对；只管刚说的这一件" },
   { name: "save", word: "保存", layer: "tool", meaning: "收尾存档，同 /save" },
   { name: "remember", word: "记住", layer: "tool", meaning: "把刚说的规则或事实记到该记的地方，同 /codify" },
-  { name: "handoff", word: "交接", layer: "tool", meaning: "把讨论整理成能贴到别处的一段，同 /context" },
   { name: "hold", word: "让我想想", layer: "talk", meaning: "先别动，等我回复" },
   { name: "received", word: "收到", layer: "talk", meaning: "知道了，不用再做什么" },
   { name: "get", word: "GET", layer: "talk", meaning: "看懂了，学到了" },
@@ -48,6 +48,7 @@ export const stickers: Sticker[] = [
   { name: "wordless", word: "无语", layer: "mood" },
   { name: "dizzy", word: "晕", layer: "mood" },
   { name: "crying", word: "大哭", layer: "mood" },
+  { name: "handoff", word: "交接", layer: "folded", meaning: "把讨论整理成能贴到别处的一段，同 /context" },
   { name: "great", word: "真棒", layer: "folded" },
   { name: "trophy", word: "冠军", layer: "folded" },
   { name: "cool", word: "酷", layer: "folded" },

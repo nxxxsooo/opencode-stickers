@@ -1,11 +1,12 @@
 import { fence, stickers, type Sticker } from "../gui/stickers.ts"
 
 const lines = (items: Sticker[]) => items.map(({ word, meaning, detail }) => `- ${word}：${detail ?? meaning}`).join("\n")
-const yours = stickers.filter(({ name, layer, presence }) => (layer !== "tool" && !presence && name !== "speechless") || name === "ok").map(({ word }) => word)
+const asks = ({ layer, meaning }: Sticker) => layer === "tool" || (layer === "folded" && !!meaning)
+const yours = stickers.filter(sticker => sticker.name === "ok" || (!asks(sticker) && !sticker.presence && sticker.name !== "speechless")).map(({ word }) => word)
 export const instruction = `The user can send and see animated stickers. A user message that is only a \`\`\`sticker block is a sticker, holding one word.
 
 These ask you to do something. Do it, as if they had typed what it means; it is about what was just said or done here. When nothing here fits it, ask in one line:
-${lines(stickers.filter(({ layer }) => layer === "tool"))}
+${lines(stickers.filter(asks))}
 
 These are replies. Take them as they would mean them in a chat, and keep the answer short:
 ${lines(stickers.filter(({ layer, presence }) => layer === "talk" && !presence))}

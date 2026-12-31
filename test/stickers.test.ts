@@ -17,13 +17,13 @@ test("no two stickers answer to the same word", () => {
 
 test("the instruction explains the tool and talk stickers and offers the assistant the others", () => {
   expect(instruction).toContain(fence("收到"))
-  for (const { word, layer, meaning, detail } of stickers) if (layer === "tool" || layer === "talk") {
+  for (const { word, layer, meaning, detail } of stickers) if (layer === "tool" || layer === "talk" || meaning) {
     expect(meaning).toBeTruthy()
     expect(instruction).toContain(`- ${word}：${detail ?? meaning}`)
   }
   const offered = instruction.match(/^Words: (.*)$/m)![1]!.split("、")
   for (const word of ["OK", "收到", "狗头", "真棒"]) expect(offered).toContain(word)
-  for (const word of ["sudo", "发", "去睡了", "我回来了", "无语（旧）"]) expect(offered).not.toContain(word)
+  for (const word of ["sudo", "发", "上线", "交接", "去睡了", "我回来了", "无语（旧）"]) expect(offered).not.toContain(word)
 })
 
 test("home leads with the starred ones in the order they were added", () => {
