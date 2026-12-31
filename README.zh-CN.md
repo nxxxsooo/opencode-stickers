@@ -14,7 +14,7 @@
 
 74 个动态表情，用在 OpenCode 桌面版里，主角是 [mjshao.fun](https://mjshao.fun/identity) 的不倒翁小人。
 
-[安装](#install) · [它们能干什么](#what) · [平时怎么用](#use) · [隐私](#privacy) · [自己改](#change)
+[安装](#install) · [提示词收藏夹](#prompts) · [它们能干什么](#what) · [平时怎么用](#use) · [隐私](#privacy) · [自己改](#change)
 
 <p align="center">
   <picture>
@@ -41,6 +41,20 @@
 更新：`opencode plugin update github:nxxxsooo/opencode-stickers`。卸载：`opencode plugin remove github:nxxxsooo/opencode-stickers`。
 
 它用的是 OpenCode 还在实验阶段的桌面插件接口（contract 1.22），OpenCode 更新后有可能失效。
+
+<a id="prompts"></a>
+
+## 新时代的提示词收藏夹
+
+Codex 键盘才 [13 个键](https://openai.com/supply/co-lab/work-louder/)，哪够用？看看我平时给 AI 发的提示词，就是一个表情。每个表情背后都存着一段写好的话：
+
+| 点一下 | 等于跟 AI 说 |
+|:---:|---|
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/ship.gif" width="72" alt="发"> | 把刚做好的东西发布出去。代码改动就走完全套：提交、开 PR、等检查、合并、发版、更新本机安装、核对，中间不逐步问。 |
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/advise.gif" width="72" alt="怎么办"> | 给我出主意：第一句先说推荐做法，再讲理由，然后列一两个备选和各自的代价。等我点头再动手。 |
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/variants.gif" width="72" alt="多做几个"> | 方向可以，再出几版不一样的，并排给我挑。 |
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/eli5.gif" width="72" alt="说人话"> | 用大白话把刚才的回复重讲一遍。 |
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/sleep.gif" width="72" alt="去睡了"> | 能做的都做完，早上给我一份结果。 |
 
 <a id="what"></a>
 

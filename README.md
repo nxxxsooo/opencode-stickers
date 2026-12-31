@@ -14,7 +14,7 @@ One click and your agent gets to work. It sends one back when it's done.
 
 74 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
 
-[Install](#install) · [What they do](#what) · [Everyday use](#use) · [Privacy](#privacy) · [Change them](#change)
+[Install](#install) · [Prompt library](#prompts) · [What they do](#what) · [Everyday use](#use) · [Privacy](#privacy) · [Change them](#change)
 
 <p align="center">
   <picture>
@@ -41,6 +41,20 @@ You need the OpenCode desktop app and OpenCode 2.7. It is made and tried on a Ma
 Update it with `opencode plugin update github:nxxxsooo/opencode-stickers` and remove it with `opencode plugin remove github:nxxxsooo/opencode-stickers`.
 
 The plugin uses OpenCode's experimental desktop plugin API (contract 1.22), so an OpenCode update can break it.
+
+<a id="prompts"></a>
+
+## The new prompt library
+
+[13 keys](https://openai.com/supply/co-lab/work-louder/) on the Codex keyboard? Not enough. Here is what my prompts look like: one sticker. Each has a prompt saved behind it:
+
+| One click | What it tells the agent |
+|:---:|---|
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/ship.gif" width="72" alt="发, ship it"> | Publish what you just made. For code, go all the way: commit, open a PR, wait for the checks, merge, release, update the copy on this machine and verify, without asking at each step. |
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/advise.gif" width="72" alt="怎么办, what should I do"> | Advise me: the recommendation first, then the reasons, then one or two other ways and what each costs. Wait for my yes. |
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/variants.gif" width="72" alt="多做几个, more versions"> | Right direction. Make a few different versions and put them side by side for me to pick. |
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/eli5.gif" width="72" alt="说人话, plain words"> | Say your last answer again in plain words. |
+| <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@918901d59d99574ec1c6a4c6200744005604658f/gui/images/sleep.gif" width="72" alt="去睡了, off to bed"> | Finish everything you can and give me the results in the morning. |
 
 <a id="what"></a>
 
