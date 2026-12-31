@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@53e337ee05b7d7396cdba21c78d78d86777234a5/docs/readme-zh-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@53e337ee05b7d7396cdba21c78d78d86777234a5/docs/readme-zh-light.png" alt="opencode-stickers：跟 AI 废什么话，发表情就得了。下面是一排七个表情，都是戴蓝毛线帽和黑框眼镜的圆脑袋小人" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@bb5e6c598443b5c0a8d3d960d47e082655e6b5b1/docs/readme-zh-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@bb5e6c598443b5c0a8d3d960d47e082655e6b5b1/docs/readme-zh-light.png" alt="opencode-stickers：跟 AI 废什么话，发表情就得了。下面是一排七个表情，都是戴蓝毛线帽和黑框眼镜的圆脑袋小人" width="100%">
   </picture>
 </p>
 

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@53e337ee05b7d7396cdba21c78d78d86777234a5/docs/readme-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@53e337ee05b7d7396cdba21c78d78d86777234a5/docs/readme-light.png" alt="opencode-stickers: stop prompting, send a sticker. Below, seven stickers of a round character in a blue knitted hat and black glasses" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@bb5e6c598443b5c0a8d3d960d47e082655e6b5b1/docs/readme-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@bb5e6c598443b5c0a8d3d960d47e082655e6b5b1/docs/readme-light.png" alt="opencode-stickers: stop prompting, send a sticker. Below, seven stickers of a round character in a blue knitted hat and black glasses" width="100%">
   </picture>
 </p>
 
