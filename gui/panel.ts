@@ -1,0 +1,87 @@
+import ui from "@opencode/ui"
+import { color, font, size, text, width } from "./panel-tokens"
+import { sections, src, stickers, toggled, type Sticker, type Tab } from "./stickers"
+
+export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId?: string) => Promise<void>) {
+  const Popover = ctx.GetService("Popover")
+  const Menu = ctx.GetService("Menu")
+  const Store = ctx.GetService("Store")
+  const stars = Store.Value<string[]>("stars", [])
+  const tab = Store.Memory<Tab>("tab", "home")
+  const organising = Store.Memory("organising", false)
+  const pointed = Store.Memory<string | null>("pointed", null)
+
+  const toggle = (name: string) => stars.Set(toggled(stars.Get(), name))
+
+  async function menu(name: string, anchorKey: string) {
+    const starred = stars.Get().includes(name)
+    const picked = await Menu.OpenAsync({
+      anchorKey, label: text.starred,
+      items: [{ id: "star", title: starred ? text.remove : text.add, icon: starred ? "star-fill" : "star" }],
+    })
+    if (picked) toggle(name)
+  }
+
+  function cell(view: View, sticker: Sticker, group: string, sessionId?: string) {
+    const { name, word, meaning } = sticker
+    const key = `${group}:${name}`
+    const starred = stars.Get().includes(name)
+    const editing = organising.Get()
+    return ui.frame({
+      key, direction: "col", w: size.cell, pad: size.cellPad, gap: size.cellGap, align: "center", radius: size.cellRadius,
+      hover: color.hover, press: color.press, cursor: "pointer", focusable: true, role: "button",
+      label: [word, meaning, editing ? (starred ? text.remove : text.add) : undefined].filter(Boolean).join("，"),
+      onPress: view.Handler(() => editing ? toggle(name) : void send(sticker, sessionId)),
+      onContextMenu: view.Handler(() => { if (!editing) void menu(name, key) }),
+      onHover: view.Handler(event => {
+        if (event.entered) pointed.Set(name)
+        else if (pointed.Get() === name) pointed.Set(null)
+      }),
+    }, [
+      ui.image({ src: src(name), w: size.art, h: size.art, fit: "contain" }),
+      ui.row({ gap: size.starGap, align: "center" }, [
+        editing || (starred && group !== "starred")
+          ? ui.icon(starred ? "star-fill" : "star", { size: size.star, color: starred ? color.starOn : color.starOff })
+          : null,
+        ui.text(word, { ...font.label, color: color.label }),
+      ]),
+    ])
+  }
+
+  function saying() {
+    if (organising.Get()) return text.organising
+    const sticker = stickers.find(({ name }) => name === pointed.Get())
+    if (sticker) return sticker.meaning ?? sticker.word
+    return stars.Get().length ? "" : text.hint
+  }
+
+  ctx.AddPopover<{ sessionId?: string }>({
+    id: "picker",
+    width,
+    render: (view, props) => ui.frame({ direction: "col", w: width, radius: size.panelRadius, clip: size.panelRadius, fill: color.panel, border: color.border, borderWidth: size.borderWidth }, [
+      ui.col({ key: `list-${tab.Get()}`, maxH: size.scrollMax, scrollY: true, pad: size.panelPad }, sections(tab.Get(), stars.Get()).flatMap(({ id, title, items }, index) => [
+        title ? ui.row({ px: size.headingPadX, pt: index ? size.headingPadTop : 0 }, [ui.text(title, { ...font.heading, color: color.heading })]) : null,
+        ui.row({ wrap: true }, items.map(sticker => cell(view, sticker, id, props.data?.sessionId))),
+      ])),
+      ui.box({ h: size.borderWidth, fill: color.border }),
+      ui.row({ h: size.bar, px: size.barPadX, gap: size.barGap, align: "center" }, [
+        ui.segmented({
+          key: "tabs", showLabels: true, value: tab.Get(), items: text.tabs.map(([id, label]) => ({ id, label, key: `tab-${id}` })),
+          onChange: view.Handler(event => { pointed.Set(null); tab.Set(event.value as Tab) }),
+        }),
+        ui.row({ grow: 1, minW: 0 }, [ui.text(saying(), { ...font.meaning, color: color.meaning, truncate: true })]),
+        ui.button({
+          key: "organise", size: "small", variant: organising.Get() ? "contrast" : "ghost",
+          text: organising.Get() ? text.finish : text.organise, icon: organising.Get() ? undefined : "star",
+          onPress: view.Handler(() => organising.Set(!organising.Get())),
+        }),
+      ]),
+    ]),
+  })
+
+  return (anchorKey: string, sessionId?: string) => {
+    organising.Set(false)
+    pointed.Set(null)
+    Popover.Open({ id: "picker", anchorKey, side: "top", data: { sessionId } })
+  }
+}

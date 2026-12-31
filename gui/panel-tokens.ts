@@ -1,0 +1,56 @@
+// 表情面板的参数。插件直接复制到 gui/panel-tokens.ts 用；样稿 panel.html 也读这一份，改这里两边一起变
+// color 全是宿主的主题变量，换主题、切深浅自动跟着变，不写死颜色
+
+export const color = {
+  panel: "surface-1", // 面板底色
+  border: "border-weak", // 面板边框、底栏上面的分隔线
+  hover: "surface-hover",
+  press: "surface-press",
+  focus: "border-focus",
+  heading: "text-base", // 分组小标题。不用 text-weak：11pt 小字在三成多的主题里不够清楚
+  label: "text-base", // 表情名
+  meaning: "text-base", // 底栏里的含义
+  starOn: "status-warning",
+  starOff: "icon-base", // 只在整理时出现
+} as const
+
+export const size = {
+  columns: 8,
+  cell: 72, // 一格的宽
+  art: 56, // 表情图
+  cellPad: 4,
+  cellGap: 2, // 图和名字之间
+  cellRadius: 8,
+  panelPad: 8,
+  panelRadius: 12,
+  borderWidth: 1,
+  scrollMax: 404, // 表情区最高，超过就滚动；底栏不滚
+  headingPadX: 6,
+  headingPadTop: 6,
+  bar: 44, // 底栏高
+  barPadX: 8,
+  barGap: 12,
+  star: 11, // 名字左边的星
+  starGap: 3,
+} as const
+
+export const width = size.cell * size.columns + size.panelPad * 2 + size.borderWidth * 2
+
+export const font = {
+  label: { size: 11, lineHeight: 15 },
+  heading: { size: 11, lineHeight: 15, weight: 600 },
+  meaning: { size: 12, lineHeight: 16 },
+} as const
+
+export const text = {
+  tabs: [["home", "首页"], ["talk", "沟通"], ["mood", "情绪"], ["all", "全部"]],
+  starred: "星标",
+  layers: { tool: "工具", talk: "沟通", mood: "情绪" },
+  more: "更多",
+  add: "加星标",
+  remove: "取消星标",
+  organise: "整理星标",
+  finish: "完成",
+  organising: "点表情加或取消星标，不会发出",
+  hint: "右键一个表情可以加星标",
+} as const

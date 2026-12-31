@@ -1,28 +1,79 @@
-/** [file name, word, layer], in picker order. Folded ones wait under 更多. The files are copied in by sync.mjs. */
-export const stickers = [
-  ["ok", "OK", "tool"], ["approve", "可以", "tool"], ["continue", "继续", "tool"], ["ship", "发", "tool"],
-  ["save", "保存", "tool"], ["status", "进度", "tool"], ["what", "？", "tool"], ["readback", "回读", "tool"],
-  ["install", "装", "tool"], ["eli5", "说人话", "tool"], ["retry", "重试", "tool"], ["restart", "重启", "tool"],
-  ["remember", "记住", "tool"], ["handoff", "交接", "tool"], ["dev", "Dev 版", "tool"], ["sudo", "sudo", "tool"],
+import { text } from "./panel-tokens.ts"
 
-  ["hold", "让我想想", "talk"], ["received", "收到", "talk"], ["get", "GET", "talk"], ["settled", "定了", "talk"],
-  ["done", "完成", "talk"], ["thanks", "谢谢", "talk"], ["like", "点赞", "talk"], ["jiayou", "加油", "talk"],
+export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string }
 
-  ["flower", "小红花", "mood"], ["six", "666", "mood"], ["offwork", "下班", "mood"], ["doge", "狗头", "mood"],
-  ["laughcry", "笑哭", "mood"], ["wordless", "无语", "mood"], ["dizzy", "晕", "mood"], ["crying", "大哭", "mood"],
+/** In picker order. Folded ones wait under 更多. The meaning is what a sticker tells the assistant. Files: images/<name>.gif, copied in by sync.mjs. */
+export const stickers: Sticker[] = [
+  { name: "ok", word: "OK", layer: "tool", meaning: "同意，按你刚说的做" },
+  { name: "approve", word: "可以", layer: "tool", meaning: "批准，直接动手" },
+  { name: "continue", word: "继续", layer: "tool", meaning: "接着做，不用停" },
+  { name: "ship", word: "发", layer: "tool", meaning: "发布或发送刚做好的东西" },
+  { name: "save", word: "保存", layer: "tool", meaning: "收尾存档，同 /save" },
+  { name: "status", word: "进度", layer: "tool", meaning: "现在到哪了，简短说说，不用停" },
+  { name: "what", word: "？", layer: "tool", meaning: "没看懂。先停下，讲清楚现在在做什么，等我回话" },
+  { name: "readback", word: "回读", layer: "tool", meaning: "把写好或发出的东西读回来，逐项核对" },
+  { name: "install", word: "装", layer: "tool", meaning: "把刚做好或刚说到的装上" },
+  { name: "eli5", word: "说人话", layer: "tool", meaning: "用大白话把刚才的回复重讲一遍，同 /eli5" },
+  { name: "retry", word: "重试", layer: "tool", meaning: "刚才失败的那一步再来一次" },
+  { name: "restart", word: "重启", layer: "tool", meaning: "只重启刚说到的那个东西" },
+  { name: "remember", word: "记住", layer: "tool", meaning: "把刚说的规则或事实记到该记的地方，同 /codify" },
+  { name: "handoff", word: "交接", layer: "tool", meaning: "把讨论整理成能贴到别处的一段，同 /context" },
+  { name: "dev", word: "Dev 版", layer: "tool", meaning: "开个开发版给我试，不动我在用的" },
+  { name: "sudo", word: "sudo", layer: "tool", meaning: "只批准你刚列出的那条命令，用一次就失效" },
+  { name: "hold", word: "让我想想", layer: "talk", meaning: "先别动，等我回复" },
+  { name: "received", word: "收到", layer: "talk", meaning: "知道了，不用再做什么" },
+  { name: "get", word: "GET", layer: "talk", meaning: "看懂了，学到了" },
+  { name: "settled", word: "定了", layer: "talk", meaning: "就按这个，不再改" },
+  { name: "done", word: "完成", layer: "talk", meaning: "这件事结束了" },
+  { name: "thanks", word: "谢谢", layer: "talk", meaning: "谢谢" },
+  { name: "like", word: "点赞", layer: "talk", meaning: "做得好" },
+  { name: "jiayou", word: "加油", layer: "talk", meaning: "鼓励一下" },
+  { name: "flower", word: "小红花", layer: "mood" },
+  { name: "six", word: "666", layer: "mood" },
+  { name: "offwork", word: "下班", layer: "mood" },
+  { name: "doge", word: "狗头", layer: "mood" },
+  { name: "laughcry", word: "笑哭", layer: "mood" },
+  { name: "wordless", word: "无语", layer: "mood" },
+  { name: "dizzy", word: "晕", layer: "mood" },
+  { name: "crying", word: "大哭", layer: "mood" },
+  { name: "great", word: "真棒", layer: "folded" },
+  { name: "trophy", word: "冠军", layer: "folded" },
+  { name: "adore", word: "爱慕", layer: "folded" },
+  { name: "heihei", word: "嘿嘿", layer: "folded" },
+  { name: "shocked", word: "震惊", layer: "folded" },
+  { name: "sleepy", word: "困", layer: "folded" },
+  { name: "angry", word: "生气", layer: "folded" },
+  { name: "cool", word: "酷", layer: "folded" },
+  { name: "shy", word: "害羞", layer: "folded" },
+  { name: "pleading", word: "可怜", layer: "folded" },
+  { name: "surprised", word: "惊喜", layer: "folded" },
+  { name: "thinking", word: "思考", layer: "folded" },
+  { name: "plusone", word: "+1", layer: "folded" },
+  { name: "fine", word: "好的", layer: "folded" },
+  { name: "thatsit", word: "就这样", layer: "folded" },
+  { name: "speechless", word: "无语（旧）", layer: "folded" },
+]
 
-  ["great", "真棒", "folded"], ["trophy", "冠军", "folded"], ["adore", "爱慕", "folded"], ["heihei", "嘿嘿", "folded"],
-  ["shocked", "震惊", "folded"], ["sleepy", "困", "folded"], ["angry", "生气", "folded"], ["cool", "酷", "folded"],
-  ["shy", "害羞", "folded"], ["pleading", "可怜", "folded"], ["surprised", "惊喜", "folded"], ["thinking", "思考", "folded"],
-  ["plusone", "+1", "folded"], ["fine", "好的", "folded"], ["thatsit", "就这样", "folded"], ["speechless", "无语（旧）", "folded"],
-] as const
+export type Tab = (typeof text.tabs)[number][0]
+export type Section = { id: string; title?: string; items: Sticker[] }
 
-export type Sticker = (typeof stickers)[number]
-export type Layer = Sticker[2]
+export const src = (name: string) => `images/${name}.gif`
 
 export function find(code: string): Sticker | undefined {
   const word = code.trim().toLowerCase()
-  return stickers.find(([name, label]) => name === word || label.toLowerCase() === word)
+  return stickers.find(sticker => sticker.name === word || sticker.word.toLowerCase() === word)
 }
 
 export const fence = (word: string) => `\`\`\`sticker\n${word}\n\`\`\``
+
+export const toggled = (stars: string[], name: string) => stars.includes(name) ? stars.filter(star => star !== name) : [...stars, name]
+
+export function sections(tab: Tab, stars: string[]): Section[] {
+  const layer = (id: Sticker["layer"], title?: string) => ({ id, title, items: stickers.filter(sticker => sticker.layer === id) })
+  const more = layer("folded", text.more)
+  if (tab === "talk") return [layer("talk")]
+  if (tab === "mood") return [layer("mood"), more]
+  if (tab === "all") return [layer("tool", text.layers.tool), layer("talk", text.layers.talk), layer("mood", text.layers.mood), more]
+  const starred = stars.flatMap(star => stickers.find(({ name }) => name === star) ?? [])
+  return starred.length ? [{ id: "starred", title: text.starred, items: starred }, layer("tool", text.layers.tool)] : [layer("tool")]
+}
