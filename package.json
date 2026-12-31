@@ -2,6 +2,19 @@
   "name": "opencode-stickers",
   "version": "0.0.1",
   "private": true,
+  "description": "Animated stickers for the OpenCode desktop app: send one and the agent does what it says",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "stickers"
+  ],
+  "homepage": "https://github.com/nxxxsooo/opencode-stickers#readme",
+  "license": "MIT",
+  "author": "mingjian",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nxxxsooo/opencode-stickers.git"
+  },
   "type": "module",
   "exports": {
     ".": "./src/server.ts",

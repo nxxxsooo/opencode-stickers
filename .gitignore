@@ -1,5 +1,4 @@
 node_modules/
-gui/images/
 .local/
 .worktrees/
 .DS_Store
