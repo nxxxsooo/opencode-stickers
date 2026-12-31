@@ -34,10 +34,10 @@ export default plugin.defineWindow(ctx => {
   ctx.AddSlot({
     id: "button",
     at: "composer.toolbar",
-    // Ahead of other plugins' buttons and apart from them: the host leaves only 2 pt between two.
+    // Ahead of other plugins' buttons.
     order: -10,
     // The host rekeys a slot's root node, so the popover's anchor sits one level in.
-    render: (view, props) => ui.row({ mr: 16 }, [ui.iconButton({
+    render: (view, props) => ui.row({}, [ui.iconButton({
       key: "stickers", icon: "sticker", label: "表情", variant: "ghost",
       onPress: view.Handler(() => openPicker("stickers", props.sessionId)),
     })]),
