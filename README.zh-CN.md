@@ -35,7 +35,7 @@
    ```
 
 2. 完全退出桌面版再打开，问到 Stickers 时点 **Enable**。
-3. 打开一个会话，点输入框里的贴纸按钮，挑一个表情，点一下就发出去了。
+3. 打开一个会话，点输入框里的贴纸按钮，挑一个表情。输入框空着时，点一下就发出去了。
 
 更新：`opencode plugin update github:nxxxsooo/opencode-stickers`。卸载：`opencode plugin remove github:nxxxsooo/opencode-stickers`。
 
@@ -65,7 +65,7 @@
 
 - 鼠标停在表情上，能看到它会跟 AI 说什么。
 - 右键给表情加星，加了星的排在最前面。要一次加好几个，点「整理星标」。
-- 新会话还没开始时，点表情会先放进输入框。
+- 想让表情和文字一起发，就先打字：输入框里有东西时，点表情会放进输入框，等你按发送一起走。它在输入框里显示成几行文字。新会话还没开始时也是这样。
 - 面板的颜色跟着你的 OpenCode 主题走。图里用的是 [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma)，和这个小人是一套。
 - 在终端里，表情显示成文字。
 

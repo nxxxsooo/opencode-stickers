@@ -1,7 +1,7 @@
 import plugin from "@opencode/plugin"
 import ui from "@opencode/ui"
 import { addPicker } from "./panel"
-import { fence, find, src, type Sticker } from "./stickers"
+import { fence, find, inline, src, type Sticker } from "./stickers"
 
 const SHOWN = 120
 
@@ -22,9 +22,17 @@ export default plugin.defineWindow(ctx => {
     },
   })
 
+  function insert(word: string) {
+    const { start, stop } = Composer.Selection()
+    // Selected text stays: the sticker goes behind it.
+    if (start !== stop) Composer.SetSelection(stop, stop)
+    Composer.InsertText(inline(Composer.Text(), stop, word))
+    Composer.Focus()
+  }
+
   async function send({ word }: Sticker, sessionId?: string) {
     Popover.Close()
-    if (!sessionId) return Composer.InsertText(fence(word))
+    if (!sessionId || !Composer.IsEmpty()) return insert(word)
     const response = await Server.RequestAsync("POST", `/api/session/${encodeURIComponent(sessionId)}/prompt`, { text: fence(word) })
     if (!response.ok) Toast.Show({ title: "Could not send the sticker", variant: "error" })
   }

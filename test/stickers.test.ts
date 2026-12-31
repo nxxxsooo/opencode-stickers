@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { fence, find, sections, stickers, toggled } from "../gui/stickers.ts"
+import { fence, find, inline, sections, stickers, toggled } from "../gui/stickers.ts"
 import { instruction } from "../src/instruction.ts"
 
 test("finds a sticker by word or file name", () => {
@@ -8,6 +8,20 @@ test("finds a sticker by word or file name", () => {
   expect(find("dev 版")?.name).toBe("dev")
   expect(find("？")?.name).toBe("what")
   expect(find("不客气")).toBeUndefined()
+})
+
+test("a sticker put into a draft stands on lines of its own", () => {
+  const put = (text: string, caret = text.length) => text.slice(0, caret) + inline(text, caret, "发") + text.slice(caret)
+  expect(put("")).toBe(`${fence("发")}\n`)
+  expect(put("标题改短")).toBe(`标题改短\n${fence("发")}\n`)
+  expect(put("标题改短\n")).toBe(`标题改短\n${fence("发")}\n`)
+  expect(put("前后", 1)).toBe(`前\n${fence("发")}\n后`)
+  expect(put("前\n后", 1)).toBe(`前\n${fence("发")}\n后`)
+  expect(put(put("好"))).toBe(`好\n${fence("发")}\n${fence("发")}\n`)
+})
+
+test("the instruction says how to take a sticker that comes with text", () => {
+  expect(instruction).toContain("A sticker can also come with text in the same message")
 })
 
 test("no two stickers answer to the same word", () => {

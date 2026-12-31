@@ -85,6 +85,12 @@ export function find(code: string): Sticker | undefined {
 
 export const fence = (word: string) => `\`\`\`sticker\n${word}\n\`\`\``
 
+/** The sticker as typed at the caret: on lines of its own, with a fresh line to go on typing. */
+export function inline(text: string, caret: number, word: string) {
+  const before = text.slice(0, caret)
+  return `${before && !before.endsWith("\n") ? "\n" : ""}${fence(word)}${text.slice(caret).startsWith("\n") ? "" : "\n"}`
+}
+
 export const toggled = (stars: string[], name: string) => stars.includes(name) ? stars.filter(star => star !== name) : [...stars, name]
 
 export function sections(tab: Tab, stars: string[]): Section[] {

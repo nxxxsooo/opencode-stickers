@@ -35,7 +35,7 @@ You need the OpenCode desktop app and OpenCode 2.7. It is made and tried on a Ma
    ```
 
 2. Quit the desktop app fully and open it again. Click **Enable** when it asks about Stickers.
-3. Open a session, press the sticker button in the message box and pick a sticker. It is sent at once.
+3. Open a session, press the sticker button in the message box and pick a sticker. With the message box empty, it is sent at once.
 
 Update it with `opencode plugin update github:nxxxsooo/opencode-stickers` and remove it with `opencode plugin remove github:nxxxsooo/opencode-stickers`.
 
@@ -65,7 +65,7 @@ Every meaning is listed in [`gui/stickers.ts`](gui/stickers.ts). A few of them n
 
 - Point at a sticker to read what it tells the agent.
 - Right-click a sticker to star it. Starred ones come first when the picker opens. 整理星标 stars several in a row.
-- In a new session that has not started yet, a click puts the sticker in the message box.
+- To send a sticker with text, type first: when the message box is not empty, a click puts the sticker in it, and both go out when you send. There it shows as a few lines of text. A new session that has not started yet works the same way.
 - The panel takes its colours from your OpenCode theme. The pictures show [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma), made for the same character.
 - In the terminal a sticker shows as its word.
 
