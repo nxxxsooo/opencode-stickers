@@ -23,7 +23,7 @@ test("the instruction explains the tool and talk stickers and offers the assista
   }
   const offered = instruction.match(/^Words: (.*)$/m)![1]!.split("、")
   for (const word of ["OK", "收到", "狗头", "真棒"]) expect(offered).toContain(word)
-  for (const word of ["sudo", "发", "上线", "交接", "去睡了", "我回来了", "无语（旧）"]) expect(offered).not.toContain(word)
+  for (const word of ["sudo", "发", "上线", "交接", "为什么", "去睡了", "我回来了", "无语（旧）"]) expect(offered).not.toContain(word)
 })
 
 test("home leads with the starred ones in the order they were added", () => {

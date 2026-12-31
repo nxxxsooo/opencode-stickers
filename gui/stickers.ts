@@ -1,8 +1,8 @@
 import { text } from "./panel-tokens.ts"
 
-export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; presence?: true }
+export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; about?: "question" | "presence" }
 
-/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. Presence ones say whether the user is around. Files: images/<name>.gif, copied in by sync.mjs. */
+/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. About sets apart the talk ones that ask for an explanation or say whether the user is around. Files: images/<name>.gif, copied in by sync.mjs. */
 export const stickers: Sticker[] = [
   { name: "ok", word: "OK", layer: "tool", meaning: "同意，按你刚说的做" },
   { name: "approve", word: "可以", layer: "tool", meaning: "批准，直接动手" },
@@ -36,10 +36,14 @@ export const stickers: Sticker[] = [
   { name: "thanks", word: "谢谢", layer: "talk", meaning: "谢谢" },
   { name: "like", word: "点赞", layer: "talk", meaning: "做得好" },
   { name: "jiayou", word: "加油", layer: "talk", meaning: "鼓励一下" },
-  { name: "yourcall", word: "你自己来", layer: "talk", presence: true, meaning: "我离开一会，小事按推荐的选，记下来" },
-  { name: "meeting", word: "开会去", layer: "talk", presence: true, meaning: "接着做，别弹窗出声；要我定的攒着" },
-  { name: "sleep", word: "去睡了", layer: "talk", presence: true, meaning: "能做的都做完，早上给我一份结果" },
-  { name: "back", word: "我回来了", layer: "talk", presence: true, meaning: "说说我走后做了什么、哪些等我定", detail: "说说我走后做了什么、现在到哪了、哪些等我定" },
+  { name: "why", word: "为什么", layer: "talk", about: "question", meaning: "讲刚才那个结论或做法的理由", detail: "讲刚才那个结论或做法的理由，以及没选别的的原因" },
+  { name: "how", word: "讲原理", layer: "talk", about: "question", meaning: "讲刚说到的东西怎么运作，配个例子", detail: "讲刚说到的东西是怎么运作的，配一个具体例子" },
+  { name: "walk", word: "过一遍", layer: "talk", about: "question", meaning: "从头到尾按顺序走一遍，配流程图", detail: "把刚说的事从头到尾按顺序走一遍，配流程图" },
+  { name: "teach", word: "教我", layer: "talk", about: "question", meaning: "一步步带我学会，等我跟上再往下", detail: "一步步教会我，一次一步，等我跟上再往下" },
+  { name: "yourcall", word: "你自己来", layer: "talk", about: "presence", meaning: "我离开一会，小事按推荐的选，记下来" },
+  { name: "meeting", word: "开会去", layer: "talk", about: "presence", meaning: "接着做，别弹窗出声；要我定的攒着" },
+  { name: "sleep", word: "去睡了", layer: "talk", about: "presence", meaning: "能做的都做完，早上给我一份结果" },
+  { name: "back", word: "我回来了", layer: "talk", about: "presence", meaning: "说说我走后做了什么、哪些等我定", detail: "说说我走后做了什么、现在到哪了、哪些等我定" },
   { name: "flower", word: "小红花", layer: "mood" },
   { name: "six", word: "666", layer: "mood" },
   { name: "offwork", word: "下班", layer: "mood" },
