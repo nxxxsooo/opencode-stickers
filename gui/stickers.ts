@@ -1,8 +1,8 @@
 import { text } from "./panel-tokens.ts"
 
-export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; about?: "question" | "presence" | "reply" }
+export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; about?: "question" | "presence" | "reply" | "job" }
 
-/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones, unless about says it is a reply. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. About sets apart the talk ones that ask for an explanation or advice, or say whether the user is around. Files: images/<name>.gif, copied in by sync.mjs. */
+/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones, unless about says it is a reply. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. About sets apart the talk ones that ask for an explanation or advice, say whether the user is around, or ask for a job like the tool ones. Files: images/<name>.gif, copied in by sync.mjs. */
 export const stickers: Sticker[] = [
   { name: "ok", word: "OK", layer: "tool", meaning: "同意，按你刚说的做" },
   { name: "approve", word: "可以", layer: "tool", meaning: "批准，直接动手" },
@@ -37,6 +37,7 @@ export const stickers: Sticker[] = [
   { name: "hold", word: "让我想想", layer: "talk", meaning: "先别动，等我回复" },
   { name: "received", word: "收到", layer: "talk", meaning: "知道了，不用再做什么" },
   { name: "settled", word: "定了", layer: "talk", meaning: "就按这个，不再改" },
+  { name: "add", word: "加上", layer: "talk", about: "job", meaning: "把刚说的这个加进去，直接动手", detail: "把刚说到的这一项加进正在做的东西里，直接动手，原来的照旧；分不清是哪一项，先用一句话问" },
   { name: "done", word: "完成", layer: "talk", meaning: "这件事结束了" },
   { name: "thanks", word: "谢谢", layer: "talk", meaning: "谢谢" },
   { name: "like", word: "点赞", layer: "talk", meaning: "做得好" },

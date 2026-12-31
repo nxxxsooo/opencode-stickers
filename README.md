@@ -11,7 +11,7 @@ English · [简体中文](README.zh-CN.md)
 
 Send your coding agent a sticker, and it does what the sticker says. It sends stickers back.
 
-71 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
+72 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
 
 [Install](#install) · [What they do](#what) · [Everyday use](#use) · [Privacy](#privacy) · [Change them](#change)
 
