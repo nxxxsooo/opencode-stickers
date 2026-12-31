@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@72a1c04e1aab3301cd97cd4fc558f9e975b95cfb/docs/readme-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@72a1c04e1aab3301cd97cd4fc558f9e975b95cfb/docs/readme-light.png" alt="opencode-stickers: send your coding agent a sticker, and it does what the sticker says. Below, seven stickers of a round character in a blue knitted hat and black glasses" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@53e337ee05b7d7396cdba21c78d78d86777234a5/docs/readme-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@53e337ee05b7d7396cdba21c78d78d86777234a5/docs/readme-light.png" alt="opencode-stickers: stop prompting, send a sticker. Below, seven stickers of a round character in a blue knitted hat and black glasses" width="100%">
   </picture>
 </p>
 
@@ -9,7 +9,8 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Send your coding agent a sticker, and it does what the sticker says. It sends stickers back.
+**Stop prompting. Send a sticker.**<br>
+One click and your agent gets to work. It sends one back when it's done.
 
 72 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
 
@@ -17,8 +18,8 @@ Send your coding agent a sticker, and it does what the sticker says. It sends st
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@aa1362cc0eab94cce353d94eae868b0d142201b3/docs/picker-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@aa1362cc0eab94cce353d94eae868b0d142201b3/docs/picker-light.png" alt="The sticker picker: rows of a round character in a blue knitted hat and black glasses, most of them holding a sign with a Chinese word, under the headings for tools and talk" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/tune-en-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/tune-en-light.webp" alt="Four rounds: a question with a sticker asking for advice, a yes, a request for more versions, and a pick; the agent answers with a done sticker" width="800">
   </picture>
 </p>
 
@@ -45,10 +46,6 @@ The plugin uses OpenCode's experimental desktop plugin API (contract 1.22), so a
 
 ## What they do
 
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/chat.png" alt="A conversation: the user sends a thank-you sticker, the assistant answers in one line and adds a sticker in sunglasses that says it is time to go home" width="640">
-</p>
-
 | Group | Examples | What the agent does |
 |---|---|---|
 | 工具 Tools | 继续 go on, 重试 retry, 换一个 try another idea, 上线 deploy | Does it, for whatever you were just talking about |
@@ -59,6 +56,24 @@ The plugin uses OpenCode's experimental desktop plugin API (contract 1.22), so a
 
 Every meaning is listed in [`gui/stickers.ts`](gui/stickers.ts). A few of them name the author's own commands, such as `/save` and `/delegate`; without those commands the agent goes by the words.
 
+From progress to published in a few clicks. To add something, type first, then pick a sticker, and both go out together.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/ship-en-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/ship-en-light.webp" alt="Four rounds: progress, continue, publish and read back; the agent reports, writes, publishes and checks" width="800">
+  </picture>
+</p>
+
+Say you are leaving. The agent carries on, and what needs your yes waits.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/away-en-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/away-en-light.webp" alt="Three rounds: off to bed, back again, and put it online; the agent keeps working and reports" width="800">
+  </picture>
+</p>
+
 <a id="use"></a>
 
 ## Everyday use
@@ -66,7 +81,7 @@ Every meaning is listed in [`gui/stickers.ts`](gui/stickers.ts). A few of them n
 - Point at a sticker to read what it tells the agent.
 - Right-click a sticker to star it. Starred ones come first when the picker opens. 整理星标 stars several in a row.
 - To send a sticker with text, type first: when the message box is not empty, a click puts the sticker in it, and both go out when you send. There it shows as a few lines of text. A new session that has not started yet works the same way.
-- The panel takes its colours from your OpenCode theme. The pictures show [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma), made for the same character.
+- The panel takes its colours from your OpenCode theme. The pictures show Daruma Lime from [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma), made for the same character.
 - In the terminal a sticker shows as its word.
 
 <a id="privacy"></a>

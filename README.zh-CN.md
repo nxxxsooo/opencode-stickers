@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@72a1c04e1aab3301cd97cd4fc558f9e975b95cfb/docs/readme-zh-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@72a1c04e1aab3301cd97cd4fc558f9e975b95cfb/docs/readme-zh-light.png" alt="opencode-stickers：给编程助手发个表情，它就照着做。下面是一排七个表情，都是戴蓝毛线帽和黑框眼镜的圆脑袋小人" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@53e337ee05b7d7396cdba21c78d78d86777234a5/docs/readme-zh-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@53e337ee05b7d7396cdba21c78d78d86777234a5/docs/readme-zh-light.png" alt="opencode-stickers：跟 AI 废什么话，发表情就得了。下面是一排七个表情，都是戴蓝毛线帽和黑框眼镜的圆脑袋小人" width="100%">
   </picture>
 </p>
 
@@ -9,7 +9,8 @@
 
 [English](README.md) · 简体中文
 
-给 AI 发个表情，它就照着做，也会发表情回你。
+**跟 AI 废什么话，发表情就得了。**<br>
+别琢磨提示词了。点一下，它就去干，干完还回你一个。
 
 72 个动态表情，用在 OpenCode 桌面版里，主角是 [mjshao.fun](https://mjshao.fun/identity) 的不倒翁小人。
 
@@ -17,8 +18,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@aa1362cc0eab94cce353d94eae868b0d142201b3/docs/picker-dark.png">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@aa1362cc0eab94cce353d94eae868b0d142201b3/docs/picker-light.png" alt="表情面板：戴蓝毛线帽和黑框眼镜的圆脑袋小人，大多举着写了字的牌子，按工具、沟通分组排开" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/tune-zh-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/tune-zh-light.webp" alt="四轮对话：打字配「怎么办」问主意，发「可以」让它改，发「多做几个」再要三版，最后配「这个好」定稿，AI 回了「完成」" width="800">
   </picture>
 </p>
 
@@ -45,10 +46,6 @@
 
 ## 它们能干什么
 
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/chat.png" alt="一段对话：用户发了「谢谢」的表情，AI 回了一句话，又发了一个戴墨镜的「下班」" width="640">
-</p>
-
 | 分组 | 举例 | AI 会怎么做 |
 |---|---|---|
 | 工具 | 继续、重试、换一个、上线 | 照着做，对象是你们刚说的那件事 |
@@ -59,6 +56,24 @@
 
 每个表情的意思都写在 [`gui/stickers.ts`](gui/stickers.ts)。有几个提到了作者自己的命令，比如 `/save`、`/delegate`；你没有这些命令时，AI 按字面意思办。
 
+从问进度到发布，点几下就走完。要补一句，就先打字再点表情，图文一起发。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/ship-zh-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/ship-zh-light.webp" alt="四轮对话：依次发「进度」「继续」「发」「回读」，AI 汇报、写说明、发布、核对，最后回了「真棒」" width="800">
+  </picture>
+</p>
+
+要走开就说一声，它接着做，要你点头的先留着。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/away-zh-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/away-zh-light.webp" alt="三轮对话：发「去睡了」，AI 回「收到」接着做；发「我回来了」听汇报；发「上线」，AI 做完回了「下班」" width="800">
+  </picture>
+</p>
+
 <a id="use"></a>
 
 ## 平时怎么用
@@ -66,7 +81,7 @@
 - 鼠标停在表情上，能看到它会跟 AI 说什么。
 - 右键给表情加星，加了星的排在最前面。要一次加好几个，点「整理星标」。
 - 想让表情和文字一起发，就先打字：输入框里有东西时，点表情会放进输入框，等你按发送一起走。它在输入框里显示成几行文字。新会话还没开始时也是这样。
-- 面板的颜色跟着你的 OpenCode 主题走。图里用的是 [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma)，和这个小人是一套。
+- 面板的颜色跟着你的 OpenCode 主题走。图里用的是青柠版 [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma)，和这个小人是一套。
 - 在终端里，表情显示成文字。
 
 <a id="privacy"></a>
