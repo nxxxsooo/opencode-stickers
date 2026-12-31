@@ -1,20 +1,83 @@
-# opencode-stickers
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-dark.png">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/picker-light.png" alt="The sticker picker: rows of a round character in a blue knitted hat and black glasses, most of them holding a sign with a Chinese word, under the headings for tools and talk" width="720">
+  </picture>
+</p>
 
-Prototype. Animated stickers in OpenCode Desktop conversations, both ways.
+# OpenCode Stickers
 
-- The assistant writes a `sticker` code block holding one word, and the desktop app draws the GIF in its place.
-- The smiley in the composer opens a picker. A click sends the same block as your message. On a new-session draft it goes into the composer instead.
-- The picker opens on your starred stickers and the tool ones; the other tabs hold the rest. Right-click a sticker to star it, or use 整理星标 to star several.
-- Tool stickers (继续, 保存, 重试, …) tell the assistant to do something, talk stickers answer it, the rest are moods. What each one means to it is in `gui/stickers.ts`.
+English · [简体中文](README.zh-CN.md)
 
-The conversation only ever holds the word, so no image reaches the model. The terminal shows the word as text.
+Send your coding agent a sticker, and it does what the sticker says. It sends stickers back.
 
-GIFs are not in git. Copy them in first:
+65 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
 
-```sh
-node sync.mjs <folder with ok.gif, approve.gif, …>
-```
+[Install](#install) · [What they do](#what) · [Everyday use](#use) · [Privacy](#privacy) · [Change them](#change)
 
-The desktop part asks for `server-write`, which it needs to send a sticker with one click.
+<a id="install"></a>
 
-Design files (demo, screenshots) are in `Designs/personal/opencode-stickers/`; the stickers themselves are made in `Designs/personal/mjshao-identity/stickers/`. `gui/panel-tokens.ts` and the star icons are copied from its `opencode/` folder.
+## Install
+
+You need the OpenCode desktop app and OpenCode 2.7. It is made and tried on a Mac; Windows and Linux are untried. The stickers take about 22 MB.
+
+1. Add the plugin:
+
+   ```sh
+   opencode plugin add github:nxxxsooo/opencode-stickers
+   ```
+
+2. Quit the desktop app fully and open it again. Click **Enable** when it asks about Stickers.
+3. Open a session, press the smiley in the message box and pick a sticker. It is sent at once.
+
+Remove it with `opencode plugin remove opencode-stickers`.
+
+The plugin uses OpenCode's experimental desktop plugin API (contract 1.22), so an OpenCode update can break it.
+
+<a id="what"></a>
+
+## What they do
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@9931e0ff53e32f94da41cbc20a26fe39ce578230/docs/chat.png" alt="A conversation: the user sends a thank-you sticker, the assistant answers in one line and adds a sticker in sunglasses that says it is time to go home" width="640">
+</p>
+
+| Group | Examples | What the agent does |
+|---|---|---|
+| 工具 Tools | 继续 go on, 重试 retry, 换一个 try another idea, 上线 deploy | Does it, for whatever you were just talking about |
+| 沟通 Talk | 收到 got it, 让我想想 let me think | Takes it as a reply and answers briefly |
+| | 为什么 why, 讲原理 how it works, 过一遍 walk me through, 教我 teach me | Explains properly and changes nothing |
+| | 开会去 in a meeting, 去睡了 off to bed, 我回来了 I'm back | Carries on while you are away; publishing, spending, deleting and sending messages as you still wait for your yes |
+| 情绪 Moods | 666, 狗头 doge, 大哭 crying | Answers in kind |
+
+Every meaning is listed in [`gui/stickers.ts`](gui/stickers.ts). A few of them name the author's own commands, such as `/save` and `/delegate`; without those commands the agent goes by the words.
+
+<a id="use"></a>
+
+## Everyday use
+
+- Point at a sticker to read what it tells the agent.
+- Right-click a sticker to star it. Starred ones come first when the picker opens. 整理星标 stars several in a row.
+- In a new session that has not started yet, a click puts the sticker in the message box.
+- The panel takes its colours from your OpenCode theme. The pictures show [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma), made for the same character.
+- In the terminal a sticker shows as its word.
+
+<a id="privacy"></a>
+
+## Privacy
+
+The conversation holds only the word, so no picture goes to the model. The plugin adds a short list of the meanings to the instructions of each main session. Stars stay on your computer. It asks for `server-write` because it needs that to send a sticker with one click.
+
+<a id="change"></a>
+
+## Change them
+
+Clone the repository, run `bun install`, and add the folder's absolute path to `plugins` in `~/.config/opencode/opencode.jsonc` in place of the installed one.
+
+1. Put a GIF in `gui/images/`, named after the sticker. `node sync.mjs <folder>` copies a whole folder in.
+2. Add its line to `gui/stickers.ts`. `meaning` is the short text in the picker; `detail` replaces it for the agent where that needs more. The order is the order in the picker, eight to a row.
+3. Run `bun test` and `bun run typecheck`, then `opencode reload`, and click **Enable** in the desktop app.
+
+## License
+
+[MIT](LICENSE)
