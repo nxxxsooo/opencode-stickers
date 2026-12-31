@@ -3,7 +3,7 @@ import { fence, stickers, type Sticker } from "../gui/stickers.ts"
 const lines = (items: Sticker[]) => items.map(({ word, meaning, detail }) => `- ${word}：${detail ?? meaning}`).join("\n")
 const asks = ({ layer, meaning, about }: Sticker) => layer === "tool" || about === "job" || (layer === "folded" && !!meaning && !about)
 const replies = ({ layer, about }: Sticker) => about === "reply" || (layer === "talk" && !about)
-const yours = stickers.filter(sticker => sticker.name === "ok" || (!asks(sticker) && (!sticker.about || sticker.about === "reply") && sticker.name !== "speechless")).map(({ word }) => word)
+const yours = stickers.filter(sticker => sticker.name === "ok" || (!asks(sticker) && (!sticker.about || sticker.about === "reply") && sticker.layer !== "hidden")).map(({ word }) => word)
 export const instruction = `The user can send and see animated stickers. A user message that is only a \`\`\`sticker block is a sticker, holding one word. A sticker can also come with text in the same message: read the two together as one request. The text says what the sticker is about, and the sticker keeps its meaning.
 
 These ask you to do something. Do it, as if they had typed what it means; it is about what was just said or done here. When nothing here fits it, ask in one line:

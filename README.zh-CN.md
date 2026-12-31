@@ -12,7 +12,7 @@
 **跟 AI 废什么话，发表情就得了。**<br>
 别琢磨提示词了。点一下，它就去干，干完还回你一个。
 
-72 个动态表情，用在 OpenCode 桌面版里，主角是 [mjshao.fun](https://mjshao.fun/identity) 的不倒翁小人。
+74 个动态表情，用在 OpenCode 桌面版里，主角是 [mjshao.fun](https://mjshao.fun/identity) 的不倒翁小人。
 
 [安装](#install) · [它们能干什么](#what) · [平时怎么用](#use) · [隐私](#privacy) · [自己改](#change)
 

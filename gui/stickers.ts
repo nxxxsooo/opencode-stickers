@@ -1,8 +1,8 @@
 import { text } from "./panel-tokens.ts"
 
-export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded"; meaning?: string; detail?: string; about?: "question" | "presence" | "reply" | "job" }
+export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded" | "hidden"; meaning?: string; detail?: string; about?: "question" | "presence" | "reply" | "job" }
 
-/** In picker order, eight to a row: neighbours are used in the same situation. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones, unless about says it is a reply. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. About sets apart the talk ones that ask for an explanation or advice, say whether the user is around, or ask for a job like the tool ones. Files: images/<name>.gif, copied in by sync.mjs. */
+/** In picker order, eight to a row: neighbours are used in the same situation. Hidden ones are out of the picker but still show in old messages. Folded ones wait under 更多; one with a meaning still asks for something, like the tool ones, unless about says it is a reply. The meaning shows in the picker and tells the assistant what to do; detail replaces it for the assistant where it needs more. About sets apart the talk ones that ask for an explanation or advice, say whether the user is around, or ask for a job like the tool ones. Files: images/<name>.gif, copied in by sync.mjs. */
 export const stickers: Sticker[] = [
   { name: "ok", word: "OK", layer: "tool", meaning: "同意，按你刚说的做" },
   { name: "approve", word: "可以", layer: "tool", meaning: "批准，直接动手" },
@@ -30,6 +30,7 @@ export const stickers: Sticker[] = [
   { name: "eli5", word: "说人话", layer: "tool", meaning: "用大白话把刚才的回复重讲一遍，同 /eli5" },
   { name: "worktree", word: "Worktree", layer: "tool", meaning: "开个 worktree 单独做，不动现在的目录", detail: "给刚说的这件事开一个独立的 git worktree 和分支，在里面做；现在的目录和没提交的改动都不动。位置和命名按项目自己的规矩来" },
   { name: "rebase", word: "Rebase", layer: "tool", meaning: "把当前分支接到最新主线上，解冲突，跑检查", detail: "先拉最新的主线，把当前分支 rebase 上去，解决冲突，再跑检查。有没提交的改动先保护好；冲突里拿不准该留哪边的，问我；需要强推时先说一声" },
+  { name: "pr", word: "提 PR", layer: "tool", meaning: "提交、推送、开 PR 写清楚，停下等我看，不合并", detail: "只提交这次的改动，别的没提交的内容不动；提交说明一句话讲清改了什么。推上去开一个 PR，写明改了什么、为什么改、怎么验证的；在主线上时先开分支。等检查跑完，把链接和结果给我，停在这里：不合并，不发版" },
   { name: "movechat", word: "对话迁移", layer: "tool", meaning: "把这个对话移到它该在的项目目录，接着做", detail: "把这个会话本身移到它的内容所属的项目目录，读那里的规则，再接着做。只移会话，不移文件；看不出该去哪个目录，就用一句话问" },
   { name: "tidy", word: "整理文件", layer: "tool", meaning: "把刚说到的文件归位、改好名；要删的先列给我", detail: "把刚说到的文件按目录规矩归位、改好名，修好受影响的链接。只管刚说到的这些；要删的先列清单给我，等我点头" },
   { name: "handoff", word: "交接", layer: "tool", meaning: "把讨论整理成能贴到别处的一段，同 /context" },
@@ -38,6 +39,7 @@ export const stickers: Sticker[] = [
   { name: "received", word: "收到", layer: "talk", meaning: "知道了，不用再做什么" },
   { name: "settled", word: "定了", layer: "talk", meaning: "就按这个，不再改" },
   { name: "add", word: "加上", layer: "talk", about: "job", meaning: "把刚说的这个加进去，直接动手", detail: "把刚说到的这一项加进正在做的东西里，直接动手，原来的照旧；分不清是哪一项，先用一句话问" },
+  { name: "hurry", word: "快一点", layer: "talk", about: "job", meaning: "先交一版能用的，省掉可做可不做的", detail: "加快手上这件事：省掉可做可不做的检查和说明，能并行的并行，先交一版能用的。必须的测试和该我确认的照旧，不为了快而跳过" },
   { name: "done", word: "完成", layer: "talk", meaning: "这件事结束了" },
   { name: "thanks", word: "谢谢", layer: "talk", meaning: "谢谢" },
   { name: "like", word: "点赞", layer: "talk", meaning: "做得好" },
@@ -53,6 +55,7 @@ export const stickers: Sticker[] = [
   { name: "back", word: "我回来了", layer: "talk", about: "presence", meaning: "说说我走后做了什么、哪些等我定", detail: "说说我走后做了什么、现在到哪了、哪些等我定" },
   { name: "flower", word: "小红花", layer: "mood" },
   { name: "six", word: "666", layer: "mood" },
+  { name: "niubi", word: "牛逼", layer: "mood" },
   { name: "offwork", word: "下班", layer: "mood" },
   { name: "laughcry", word: "笑哭", layer: "mood" },
   { name: "doge", word: "狗头", layer: "mood" },
@@ -75,11 +78,11 @@ export const stickers: Sticker[] = [
   { name: "sleepy", word: "困", layer: "folded" },
   { name: "pleading", word: "可怜", layer: "folded" },
   { name: "angry", word: "生气", layer: "folded" },
-  { name: "speechless", word: "无语（旧）", layer: "folded" },
+  { name: "speechless", word: "无语（旧）", layer: "hidden" },
 ]
 
 export type Tab = (typeof text.tabs)[number][0]
-export type Section = { id: Sticker["layer"] | "starred"; title: string; items: Sticker[] }
+export type Section = { id: Exclude<Sticker["layer"], "hidden"> | "starred"; title: string; items: Sticker[] }
 
 export const src = (name: string) => `images/${name}.gif`
 
@@ -99,12 +102,12 @@ export function inline(text: string, caret: number, word: string) {
 export const toggled = (stars: string[], name: string) => stars.includes(name) ? stars.filter(star => star !== name) : [...stars, name]
 
 export function sections(tab: Tab, stars: string[]): Section[] {
-  const layer = (id: Sticker["layer"], title: string) => ({ id, title, items: stickers.filter(sticker => sticker.layer === id) })
+  const layer = (id: Exclude<Sticker["layer"], "hidden">, title: string) => ({ id, title, items: stickers.filter(sticker => sticker.layer === id) })
   const more = layer("folded", text.more)
   if (tab === "talk") return [layer("talk", text.layers.talk)]
   if (tab === "mood") return [layer("mood", text.layers.mood), more]
   if (tab === "all") return [layer("tool", text.layers.tool), layer("talk", text.layers.talk), layer("mood", text.layers.mood), more]
-  const starred = stars.flatMap(star => stickers.find(({ name }) => name === star) ?? [])
+  const starred = stars.flatMap(star => stickers.find(({ name, layer }) => name === star && layer !== "hidden") ?? [])
   const tool = layer("tool", text.layers.tool)
   return starred.length ? [{ id: "starred", title: text.starred, items: starred }, tool] : [tool]
 }
