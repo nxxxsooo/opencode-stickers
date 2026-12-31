@@ -18,8 +18,8 @@ One click and your agent gets to work. It sends one back when it's done.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/tune-en-dark.webp">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/tune-en-light.webp" alt="Four rounds: a question with a sticker asking for advice, a yes, a request for more versions, and a pick; the agent answers with a done sticker" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/tune-en-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/tune-en-light.webp" alt="Four rounds: a question with a sticker asking for advice, a yes, a request for more versions, and a pick; the agent answers with a done sticker" width="800">
   </picture>
 </p>
 
@@ -74,8 +74,8 @@ From progress to published in a few clicks. To add something, type first, then p
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/ship-en-dark.webp">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/ship-en-light.webp" alt="Four rounds: progress, continue, publish and read back; the agent reports, writes, publishes and checks" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/ship-en-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/ship-en-light.webp" alt="Four rounds: progress, continue, publish and read back; the agent reports, writes, publishes and checks" width="800">
   </picture>
 </p>
 
@@ -83,8 +83,8 @@ Say you are leaving. The agent carries on, and what needs your yes waits.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/away-en-dark.webp">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/away-en-light.webp" alt="Three rounds: off to bed, back again, and put it online; the agent keeps working and reports" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/away-en-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/away-en-light.webp" alt="Three rounds: off to bed, back again, and put it online; the agent keeps working and reports" width="800">
   </picture>
 </p>
 

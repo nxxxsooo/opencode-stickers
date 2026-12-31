@@ -18,8 +18,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/tune-zh-dark.webp">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/tune-zh-light.webp" alt="四轮对话：打字配「怎么办」问主意，发「可以」让它改，发「多做几个」再要三版，最后配「这个好」定稿，AI 回了「完成」" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/tune-zh-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/tune-zh-light.webp" alt="四轮对话：打字配「怎么办」问主意，发「可以」让它改，发「多做几个」再要三版，最后配「这个好」定稿，AI 回了「完成」" width="800">
   </picture>
 </p>
 
@@ -74,8 +74,8 @@ Codex 键盘才 [13 个键](https://openai.com/supply/co-lab/work-louder/)，哪
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/ship-zh-dark.webp">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/ship-zh-light.webp" alt="四轮对话：依次发「进度」「继续」「发」「回读」，AI 汇报、写说明、发布、核对，最后回了「真棒」" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/ship-zh-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/ship-zh-light.webp" alt="四轮对话：依次发「进度」「继续」「发」「回读」，AI 汇报、写说明、发布、核对，最后回了「真棒」" width="800">
   </picture>
 </p>
 
@@ -83,8 +83,8 @@ Codex 键盘才 [13 个键](https://openai.com/supply/co-lab/work-louder/)，哪
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/away-zh-dark.webp">
-    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@10cab1ce1979fe9ce0eb143b7846f9780eacd698/away-zh-light.webp" alt="三轮对话：发「去睡了」，AI 回「收到」接着做；发「我回来了」听汇报；发「上线」，AI 做完回了「下班」" width="800">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/away-zh-dark.webp">
+    <img src="https://cdn.jsdelivr.net/gh/nxxxsooo/opencode-stickers@4222a595b4ed65c52939bd435acc771dc84afef4/away-zh-light.webp" alt="三轮对话：发「去睡了」，AI 回「收到」接着做；发「我回来了」听汇报；发「上线」，AI 做完回了「下班」" width="800">
   </picture>
 </p>
 
