@@ -1,4 +1,4 @@
-import { text } from "./panel-tokens.ts"
+import { font, size, text } from "./panel-tokens.ts"
 
 export type Sticker = { name: string; word: string; layer: "tool" | "talk" | "mood" | "folded" | "hidden"; meaning?: string; detail?: string; about?: "question" | "presence" | "reply" | "job" }
 
@@ -101,13 +101,47 @@ export function inline(text: string, caret: number, word: string) {
 
 export const toggled = (stars: string[], name: string) => stars.includes(name) ? stars.filter(star => star !== name) : [...stars, name]
 
-export function sections(tab: Tab, stars: string[]): Section[] {
+/** Everything the picker scrolls through, top to bottom. */
+export function sections(stars: string[]): Section[] {
   const layer = (id: Exclude<Sticker["layer"], "hidden">, title: string) => ({ id, title, items: stickers.filter(sticker => sticker.layer === id) })
-  const more = layer("folded", text.more)
-  if (tab === "talk") return [layer("talk", text.layers.talk)]
-  if (tab === "mood") return [layer("mood", text.layers.mood), more]
-  if (tab === "all") return [layer("tool", text.layers.tool), layer("talk", text.layers.talk), layer("mood", text.layers.mood), more]
   const starred = stars.flatMap(star => stickers.find(({ name, layer }) => name === star && layer !== "hidden") ?? [])
-  const tool = layer("tool", text.layers.tool)
-  return starred.length ? [{ id: "starred", title: text.starred, items: starred }, tool] : [tool]
+  return [
+    ...(starred.length ? [{ id: "starred" as const, title: text.starred, items: starred }] : []),
+    layer("tool", text.layers.tool), layer("talk", text.layers.talk), layer("mood", text.layers.mood), layer("folded", text.more),
+  ]
+}
+
+/** One line of the picker; the first of a section carries its title. */
+export type Row = { id: Section["id"]; title?: string; items: Sticker[] }
+
+export const rows = (stars: string[]): Row[] => sections(stars).flatMap(({ id, title, items }) =>
+  Array.from({ length: Math.ceil(items.length / size.columns) }, (_, line) => ({
+    id, title: line ? undefined : title, items: items.slice(line * size.columns, (line + 1) * size.columns),
+  })))
+
+const tabOf = (id: Section["id"]): Tab => id === "talk" ? "talk" : id === "mood" || id === "folded" ? "mood" : "home"
+
+const signHeight = (index: number) => (index ? size.signTop : 0) + size.signPadY * 2 + font.heading.lineHeight + size.signBottom
+
+/** Where each row starts, from the top of the list. */
+const tops = (list: Row[]) => {
+  let top: number = size.panelPad
+  return list.map(({ title }, index) => {
+    const start = top
+    top += size.row + (title ? signHeight(index) : 0)
+    return start
+  })
+}
+
+/** The tab for a scroll offset: the group a third of the way down, as the last ones are too short to reach the top. */
+export const tabAt = (list: Row[], offset: number): Tab =>
+  tabOf(list[tops(list).findLastIndex(top => top <= offset + size.scrollMax / 3)]?.id ?? "tool")
+
+export const rowOf = (list: Row[], tab: Tab) => list.findIndex(({ id }) => tabOf(id) === tab)
+
+/** The row to show first so that `index` ends up at the top: the list scrolls only as far as a row needs to come into view. */
+export const pastOf = (list: Row[], index: number) => {
+  const starts = tops(list)
+  const past = starts.findIndex(top => top >= starts[index]! + size.scrollMax)
+  return past < 0 ? list.length - 1 : past
 }

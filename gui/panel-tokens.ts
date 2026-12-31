@@ -23,10 +23,11 @@ export const size = {
   cellPad: 4,
   cellGap: 2, // 图和名字之间
   cellRadius: 8,
+  row: 81, // 一行的高：上下内边距、图、间隔、名字
   panelPad: 8,
   panelRadius: 12,
   borderWidth: 1,
-  scrollMax: 436, // 表情区最高，超过就滚动；底栏不滚。「全部」刚好露出「更多」的牌子
+  scrollMax: 436, // 表情区的高。所有分组连成一条往下滑，底栏不滚，标签跟着滑到的地方变
   signInset: 13, // 和表情里的牌子左边对齐
   signTop: 6,
   signBottom: 2,
@@ -50,7 +51,7 @@ export const font = {
 } as const
 
 export const text = {
-  tabs: [["home", "首页"], ["talk", "沟通"], ["mood", "情绪"], ["all", "全部"]],
+  tabs: [["home", "首页"], ["talk", "沟通"], ["mood", "情绪"]],
   starred: "星标",
   layers: { tool: "工具", talk: "沟通", mood: "情绪" },
   more: "更多",

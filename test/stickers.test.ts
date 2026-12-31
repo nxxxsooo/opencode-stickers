@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { fence, find, inline, sections, stickers, toggled } from "../gui/stickers.ts"
+import { fence, find, inline, pastOf, rowOf, rows, sections, stickers, tabAt, toggled } from "../gui/stickers.ts"
 import { instruction } from "../src/instruction.ts"
 
 test("finds a sticker by word or file name", () => {
@@ -50,20 +50,40 @@ test("each sticker is explained under the heading that says how to take it", () 
   expect(replies).not.toContain("- 加上：")
 })
 
-test("home leads with the starred ones in the order they were added", () => {
-  expect(sections("home", []).map(({ id, title }) => [id, title])).toEqual([["tool", "工具"]])
+test("the picker leads with the starred ones in the order they were added", () => {
+  expect(sections([]).map(({ id }) => id)).toEqual(["tool", "talk", "mood", "folded"])
   const stars = ["doge", "gone", "save"].reduce(toggled, [] as string[])
-  const [starred, tool] = sections("home", stars)
+  const [starred, tool] = sections(stars)
   expect(starred?.items.map(({ name }) => name)).toEqual(["doge", "save"])
   expect(tool?.title).toBe("工具")
   expect(toggled(stars, "doge")).toEqual(["gone", "save"])
 })
 
-test("all shows every sticker once, but not the hidden ones", () => {
-  expect(sections("all", ["doge"]).flatMap(({ items }) => items)).toEqual(stickers.filter(({ layer }) => layer !== "hidden"))
+test("one list holds every sticker once, eight to a row", () => {
+  const list = rows([])
+  expect(list.flatMap(({ items }) => items)).toEqual(stickers.filter(({ layer }) => layer !== "hidden"))
+  expect(Math.max(...list.map(({ items }) => items.length))).toBe(8)
+  expect(list.flatMap(({ title }) => title ?? [])).toEqual(["工具", "沟通", "情绪", "更多"])
+})
+
+test("the tab follows the scroll, down to the short groups at the end", () => {
+  for (const stars of [[], ["doge", "save"]]) {
+    const list = rows(stars)
+    const seen = Array.from({ length: 200 }, (_, step) => tabAt(list, step * 10))
+    expect(seen.filter((tab, step) => tab !== seen[step - 1])).toEqual(["home", "talk", "mood"])
+    expect(rowOf(list, "home")).toBe(0)
+    expect(list[rowOf(list, "talk")]?.title).toBe("沟通")
+    expect(list[rowOf(list, "mood")]?.title).toBe("情绪")
+  }
+})
+
+test("a tab scrolls past its group first, so that the group lands at the top", () => {
+  const list = rows([])
+  expect(pastOf(list, 0)).toBeGreaterThan(rowOf(list, "talk"))
+  expect(pastOf(list, rowOf(list, "mood"))).toBe(list.length - 1)
 })
 
 test("a hidden sticker still shows in an old message, never in the picker", () => {
   expect(find("无语（旧）")?.name).toBe("speechless")
-  expect(sections("home", ["speechless"]).map(({ id }) => id)).toEqual(["tool"])
+  expect(sections(["speechless"]).map(({ id }) => id)).not.toContain("starred")
 })

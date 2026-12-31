@@ -1,6 +1,9 @@
 import ui from "@opencode/ui"
 import { color, font, size, text, width } from "./panel-tokens"
-import { sections, src, stickers, toggled, type Section, type Sticker, type Tab } from "./stickers"
+import { pastOf, rowOf, rows, src, stickers, tabAt, toggled, type Row, type Section, type Sticker, type Tab } from "./stickers"
+
+// Long enough for the list to have drawn, in seconds.
+const FRAME = 0.03
 
 export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId?: string) => Promise<void>) {
   const Popover = ctx.GetService("Popover")
@@ -8,6 +11,7 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
   const Store = ctx.GetService("Store")
   const stars = Store.Value<string[]>("stars", [])
   const tab = Store.Memory<Tab>("tab", "home")
+  const jump = Store.Memory<number | null>("jump", null)
   const organising = Store.Memory("organising", false)
   const pointed = Store.Memory<string | null>("pointed", null)
 
@@ -48,6 +52,43 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
     ])
   }
 
+  function row(view: View, { id, title, items }: Row, index: number, sessionId?: string) {
+    return ui.col({}, [
+      title ? ui.row({ pl: size.signInset, pt: index ? size.signTop : 0, pb: size.signBottom }, [
+        ui.row({ px: size.signPadX, py: size.signPadY, radius: size.signRadius, rotate: size.signTilt, fill: color.group[id] }, [ui.text(title, { ...font.heading, color: color.onGroup })]),
+      ]) : null,
+      ui.row({}, items.map(sticker => cell(view, sticker, id, sessionId))),
+    ])
+  }
+
+  function list(view: View, sessionId?: string) {
+    const all = rows(stars.Get())
+    return ui.virtualList({
+      key: "list", h: size.scrollMax, pad: size.panelPad, count: all.length, estimatedRowHeight: size.row,
+      version: JSON.stringify([stars.Get(), organising.Get(), sessionId]),
+      rowKey: index => `row-${all[index]!.id}:${all[index]!.items[0]!.name}`,
+      renderRow: index => row(view, all[index]!, index, sessionId),
+      scrollToIndex: jump.Get() ?? undefined,
+      onScroll: view.Handler(event => {
+        if (jump.Get() !== null) return
+        const next = tabAt(all, event.y ?? 0)
+        if (next !== tab.Get()) tab.Set(next)
+      }),
+    })
+  }
+
+  async function go(next: Tab) {
+    const all = rows(stars.Get())
+    const index = rowOf(all, next)
+    pointed.Set(null)
+    tab.Set(next)
+    jump.Set(pastOf(all, index))
+    await task.wait(FRAME)
+    jump.Set(index)
+    await task.wait(FRAME)
+    jump.Set(null)
+  }
+
   function saying() {
     if (organising.Get()) return text.organising
     const sticker = stickers.find(({ name }) => name === pointed.Get())
@@ -59,17 +100,12 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
     id: "picker",
     width,
     render: (view, props) => ui.frame({ direction: "col", w: width, radius: size.panelRadius, clip: size.panelRadius, fill: color.panel, border: color.border, borderWidth: size.borderWidth }, [
-      ui.col({ key: `list-${tab.Get()}`, maxH: size.scrollMax, scrollY: true, pad: size.panelPad }, sections(tab.Get(), stars.Get()).flatMap(({ id, title, items }, index) => [
-        ui.row({ pl: size.signInset, pt: index ? size.signTop : 0, pb: size.signBottom }, [
-          ui.row({ px: size.signPadX, py: size.signPadY, radius: size.signRadius, rotate: size.signTilt, fill: color.group[id] }, [ui.text(title, { ...font.heading, color: color.onGroup })]),
-        ]),
-        ui.row({ wrap: true }, items.map(sticker => cell(view, sticker, id, props.data?.sessionId))),
-      ])),
+      list(view, props.data?.sessionId),
       ui.box({ h: size.borderWidth, fill: color.border }),
       ui.row({ h: size.bar, px: size.barPadX, gap: size.barGap, align: "center" }, [
         ui.segmented({
           key: "tabs", showLabels: true, value: tab.Get(), items: text.tabs.map(([id, label]) => ({ id, label, key: `tab-${id}` })),
-          onChange: view.Handler(event => { pointed.Set(null); tab.Set(event.value as Tab) }),
+          onChange: view.Handler(event => { void go(event.value as Tab) }),
         }),
         ui.row({ grow: 1, minW: 0 }, [ui.text(saying(), { ...font.meaning, color: color.meaning, truncate: true })]),
         ui.button({
@@ -84,6 +120,8 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
   return (anchorKey: string, sessionId?: string) => {
     organising.Set(false)
     pointed.Set(null)
+    tab.Set("home")
+    jump.Set(null)
     Popover.Open({ id: "picker", anchorKey, side: "top", data: { sessionId } })
   }
 }
