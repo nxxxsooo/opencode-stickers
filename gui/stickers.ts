@@ -14,8 +14,3 @@ export function find(code: string): Sticker | undefined {
 }
 
 export const fence = (meaning: string) => `\`\`\`sticker\n${meaning}\n\`\`\``
-
-export const instruction = `The user can send and see animated stickers. A user message that is only a \`\`\`sticker block is a sticker with that meaning: take it as they would mean it in a chat, and keep the answer short.
-You may send one too, when a person would: a finished task, thanks, a joke, encouragement. At most one per reply, at the end, on its own lines, and none in serious or bad-news replies. Write exactly this, with one word copied from the list; there are no stickers for other words:
-${fence("收到")}
-Words: ${stickers.map(([, meaning]) => meaning).join("、")}`

@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
-import { fence, find, instruction, stickers } from "../gui/stickers.ts"
+import { fence, find, stickers } from "../gui/stickers.ts"
+import { instruction } from "../src/instruction.ts"
 
 test("finds a sticker by meaning or file name", () => {
   expect(find(" 收到\n")?.[0]).toBe("received")

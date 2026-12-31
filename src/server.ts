@@ -1,5 +1,5 @@
 import { Plugin } from "@opencode/plugin"
-import { instruction } from "../gui/stickers.ts"
+import { instruction } from "./instruction.ts"
 
 export default Plugin.define({
   id: "opencode-stickers",
