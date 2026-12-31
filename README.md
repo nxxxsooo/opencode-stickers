@@ -30,7 +30,7 @@ You need the OpenCode desktop app and OpenCode 2.7. It is made and tried on a Ma
 2. Quit the desktop app fully and open it again. Click **Enable** when it asks about Stickers.
 3. Open a session, press the smiley in the message box and pick a sticker. It is sent at once.
 
-Remove it with `opencode plugin remove opencode-stickers`.
+Update it with `opencode plugin update github:nxxxsooo/opencode-stickers` and remove it with `opencode plugin remove github:nxxxsooo/opencode-stickers`.
 
 The plugin uses OpenCode's experimental desktop plugin API (contract 1.22), so an OpenCode update can break it.
 

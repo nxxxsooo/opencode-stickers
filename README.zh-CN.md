@@ -30,7 +30,7 @@
 2. 完全退出桌面版再打开，问到 Stickers 时点 **Enable**。
 3. 打开一个会话，点输入框里的笑脸，挑一个表情，点一下就发出去了。
 
-卸载：`opencode plugin remove opencode-stickers`。
+更新：`opencode plugin update github:nxxxsooo/opencode-stickers`。卸载：`opencode plugin remove github:nxxxsooo/opencode-stickers`。
 
 它用的是 OpenCode 还在实验阶段的桌面插件接口（contract 1.22），OpenCode 更新后有可能失效。
 
