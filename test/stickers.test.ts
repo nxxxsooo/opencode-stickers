@@ -43,7 +43,7 @@ test("the instruction explains the tool and talk stickers and offers the assista
 
 test("each sticker is explained under the heading that says how to take it", () => {
   const [asks, replies, questions] = ["These ask you to do something", "These are replies", "These ask you to explain"].map(start => instruction.split("\n\n").find(part => part.startsWith(start))!)
-  for (const word of ["给我看", "交接", "记住", "加上", "快一点", "提 PR"]) expect(asks).toContain(`- ${word}：`)
+  for (const word of ["给我看", "交接", "记住", "加上", "快一点", "提 PR", "宣传", "装修"]) expect(asks).toContain(`- ${word}：`)
   for (const word of ["收到", "GET"]) expect(replies).toContain(`- ${word}：`)
   for (const word of ["怎么办", "为什么"]) expect(questions).toContain(`- ${word}：`)
   expect(asks).not.toContain("- GET：")
