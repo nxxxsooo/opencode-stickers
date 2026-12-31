@@ -1,0 +1,8 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "stickers"
+name = "Stickers"
+version = "0.0.1"
+contract = "1.22"
+entry = "init.ts"
+description = "Animated stickers in the conversation, both ways"
+capabilities = ["server-write"]
