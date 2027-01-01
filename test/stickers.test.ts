@@ -43,9 +43,9 @@ test("the instruction explains every sticker with a meaning and offers the assis
 
 test("each sticker is explained under the heading that says how to take it", () => {
   const [asks, replies, questions] = ["These ask you to do something", "These are replies", "These ask you to explain"].map(start => instruction.split("\n\n").find(part => part.startsWith(start))!)
-  for (const word of ["给我看", "交接", "记住", "加上", "快一点", "提 PR", "宣传", "装修", "提交", "下一件"]) expect(asks).toContain(`- ${word}：`)
+  for (const word of ["给我看", "交接", "记住", "加上", "快一点", "提 PR", "宣传", "装修", "提交", "下一件", "先这样"]) expect(asks).toContain(`- ${word}：`)
   for (const word of ["收到", "定了", "让我想想", "GET"]) expect(replies).toContain(`- ${word}：`)
-  for (const word of ["怎么办", "为什么"]) expect(questions).toContain(`- ${word}：`)
+  for (const word of ["怎么办", "为什么", "总结"]) expect(questions).toContain(`- ${word}：`)
   expect(asks).not.toContain("- GET：")
   expect(replies).not.toContain("- 加上：")
 })
@@ -113,6 +113,13 @@ test("the search takes the word, pinyin, initials, other names and the meaning",
   expect(search("没有这个", {}, true)).toEqual([])
   expect(search(" ", {}, true)).toEqual([])
   expect(words(search("无语", {}, true))).toEqual(["无语"])
+})
+
+test("recap and status find 总结, and xzy finds 先这样", () => {
+  const names = (query: string) => search(query, {}, false).map(({ name }) => name)
+  expect(names("recap")[0]).toBe("summary")
+  expect(names("status")).toEqual(["status", "summary"])
+  expect(names("xzy")[0]).toBe("fornow")
 })
 
 test("equal matches come most used first", () => {
