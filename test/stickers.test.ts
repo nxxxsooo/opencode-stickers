@@ -30,9 +30,9 @@ test("no two stickers answer to the same word", () => {
   expect(new Set(words).size).toBe(words.length)
 })
 
-test("the instruction explains the tool and talk stickers and offers the assistant the others", () => {
+test("the instruction explains every sticker with a meaning and offers the assistant the others", () => {
   expect(instruction).toContain(fence("收到"))
-  for (const { word, layer, meaning, detail } of stickers) if (layer === "tool" || layer === "talk" || meaning) {
+  for (const { word, group, meaning, detail } of stickers) if (!["chat", "folded", "hidden"].includes(group) || meaning) {
     expect(meaning).toBeTruthy()
     expect(instruction).toContain(`- ${word}：${detail ?? meaning}`)
   }
@@ -44,7 +44,7 @@ test("the instruction explains the tool and talk stickers and offers the assista
 test("each sticker is explained under the heading that says how to take it", () => {
   const [asks, replies, questions] = ["These ask you to do something", "These are replies", "These ask you to explain"].map(start => instruction.split("\n\n").find(part => part.startsWith(start))!)
   for (const word of ["给我看", "交接", "记住", "加上", "快一点", "提 PR", "宣传", "装修", "提交", "下一件"]) expect(asks).toContain(`- ${word}：`)
-  for (const word of ["收到", "GET"]) expect(replies).toContain(`- ${word}：`)
+  for (const word of ["收到", "定了", "让我想想", "GET"]) expect(replies).toContain(`- ${word}：`)
   for (const word of ["怎么办", "为什么"]) expect(questions).toContain(`- ${word}：`)
   expect(asks).not.toContain("- GET：")
   expect(replies).not.toContain("- 加上：")
@@ -56,37 +56,38 @@ test("the repository stickers share one rule for a messy state, and each stops w
   for (const part of ["commit them first, without asking", "提交 ends at the push", "Never throw changes away", "in plain words"]) expect(rule).toContain(part)
 })
 
-test("the picker leads with the starred ones in the order they were added", () => {
-  expect(sections([]).map(({ id }) => id)).toEqual(["tool", "talk", "mood", "folded"])
+test("the picker leads with the common ones until the user stars some", () => {
+  expect(sections([]).map(({ id }) => id)).toEqual(["common", "decide", "ask", "do", "chat", "folded"])
+  expect(sections([])[0]?.items.map(({ word }) => word)).toEqual(["OK", "可以", "这个好", "进度", "回读", "发", "上线", "保存"])
   const stars = ["doge", "gone", "save"].reduce(toggled, [] as string[])
-  const [starred, tool] = sections(stars)
+  const [starred, decide] = sections(stars)
   expect(starred?.items.map(({ name }) => name)).toEqual(["doge", "save"])
-  expect(tool?.title).toBe("工具")
+  expect(decide?.title).toBe("决定")
   expect(toggled(stars, "doge")).toEqual(["gone", "save"])
 })
 
-test("one list holds every sticker once, eight to a row", () => {
+test("under the common ones the list holds every sticker once, eight to a row", () => {
   const list = rows([])
-  expect(list.flatMap(({ items }) => items)).toEqual(stickers.filter(({ layer }) => layer !== "hidden"))
+  expect(list.filter(({ id }) => id !== "common").flatMap(({ items }) => items)).toEqual(stickers.filter(({ group }) => group !== "hidden"))
   expect(Math.max(...list.map(({ items }) => items.length))).toBe(8)
-  expect(list.flatMap(({ title }) => title ?? [])).toEqual(["工具", "沟通", "情绪", "更多"])
+  expect(list.flatMap(({ title }) => title ?? [])).toEqual(["常用", "决定", "提问", "动手", "聊天", "更多"])
 })
 
 test("the tab follows the scroll, down to the short groups at the end", () => {
   for (const stars of [[], ["doge", "save"]]) {
     const list = rows(stars)
     const seen = Array.from({ length: 200 }, (_, step) => tabAt(list, step * 10))
-    expect(seen.filter((tab, step) => tab !== seen[step - 1])).toEqual(["home", "talk", "mood"])
+    expect(seen.filter((tab, step) => tab !== seen[step - 1])).toEqual(["home", "ask", "do", "chat"])
     expect(rowOf(list, "home")).toBe(0)
-    expect(list[rowOf(list, "talk")]?.title).toBe("沟通")
-    expect(list[rowOf(list, "mood")]?.title).toBe("情绪")
+    expect(list[rowOf(list, "do")]?.title).toBe("动手")
+    expect(list[rowOf(list, "chat")]?.title).toBe("聊天")
   }
 })
 
 test("a tab scrolls past its group first, so that the group lands at the top", () => {
   const list = rows([])
-  expect(pastOf(list, 0)).toBeGreaterThan(rowOf(list, "talk"))
-  expect(pastOf(list, rowOf(list, "mood"))).toBe(list.length - 1)
+  expect(pastOf(list, rowOf(list, "ask"))).toBeGreaterThan(rowOf(list, "ask"))
+  expect(pastOf(list, rowOf(list, "chat"))).toBe(list.length - 1)
 })
 
 test("a hidden sticker still shows in an old message, never in the picker", () => {

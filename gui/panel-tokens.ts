@@ -8,7 +8,7 @@ export const color = {
   press: "surface-press",
   focus: "border-focus",
   // 分组的小彩牌，像表情里的牌子；用主题的头像色，换主题跟着变
-  group: { starred: "avatar-yellow", tool: "avatar-green", talk: "avatar-orange", mood: "avatar-pink", folded: "avatar-cyan" },
+  group: { starred: "avatar-yellow", common: "avatar-yellow", decide: "avatar-green", ask: "avatar-blue", do: "avatar-orange", chat: "avatar-pink", folded: "avatar-cyan" },
   onGroup: "text-strong", // 浅色主题是墨字，深色主题是白字
   label: "text-base", // 表情名
   meaning: "text-base", // 底栏里的含义
@@ -51,10 +51,10 @@ export const font = {
 } as const
 
 export const text = {
-  tabs: [["home", "首页"], ["talk", "沟通"], ["mood", "情绪"]],
+  tabs: [["home", "常用"], ["ask", "提问"], ["do", "动手"], ["chat", "聊天"]],
   starred: "星标",
-  layers: { tool: "工具", talk: "沟通", mood: "情绪" },
-  more: "更多",
+  common: "常用",
+  groups: [["decide", "决定"], ["ask", "提问"], ["do", "动手"], ["chat", "聊天"], ["folded", "更多"]],
   add: "加星标",
   remove: "取消星标",
   organise: "整理星标",

@@ -62,11 +62,11 @@ The plugin uses OpenCode's experimental desktop plugin API (contract 1.22), so a
 
 | Group | Examples | What the agent does |
 |---|---|---|
-| 工具 Tools | 继续 go on, 重试 retry, 换一个 try another idea, 上线 deploy | Does it, for whatever you were just talking about |
-| 沟通 Talk | 收到 got it, 让我想想 let me think | Takes it as a reply and answers briefly |
-| | 为什么 why, 讲原理 how it works, 过一遍 walk me through, 教我 teach me, 怎么办 what should I do | Explains or advises properly and changes nothing |
+| 决定 Decide | OK, 可以 go ahead, 换一个 try another idea, 放弃 drop it | Gets going, does it differently, or stops |
+| 提问 Ask | 进度 progress, 为什么 why, 怎么办 what should I do | Reports, explains or advises |
+| 动手 Do | 提交 commit, 发 ship it, 上线 deploy, 保存 save | Does the job, as far as the sticker says |
+| 聊天 Chat | 收到 got it, 666, 狗头 doge | Answers briefly, in kind |
 | | 开会去 in a meeting, 去睡了 off to bed, 我回来了 I'm back | Carries on while you are away; publishing, spending, deleting and sending messages as you still wait for your yes |
-| 情绪 Moods | 666, 狗头 doge, 大哭 crying | Answers in kind |
 
 Every meaning is listed in [`gui/stickers.ts`](gui/stickers.ts). A few of them name the author's own commands, such as `/save` and `/delegate`; without those commands the agent goes by the words.
 
@@ -93,7 +93,7 @@ Say you are leaving. The agent carries on, and what needs your yes waits.
 ## Everyday use
 
 - Point at a sticker to read what it tells the agent.
-- Right-click a sticker to star it. Starred ones come first when the picker opens. 整理星标 stars several in a row.
+- Right-click a sticker to star it. Starred ones take over the first row, 常用, which shows eight common ones until then. 整理星标 stars several in a row.
 - To send a sticker with text, type first: when the message box is not empty, a click puts the sticker in it, and both go out when you send. There it shows as a few lines of text. A new session that has not started yet works the same way.
 - The panel takes its colours from your OpenCode theme. The pictures show Daruma Lime from [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma), made for the same character.
 - In the terminal a sticker shows as its word.
