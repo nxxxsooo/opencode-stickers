@@ -92,8 +92,10 @@ Say you are leaving. The agent carries on, and what needs your yes waits.
 
 ## Everyday use
 
-- Point at a sticker to read what it tells the agent.
-- The first row, 常用, is yours: it starts with eight, and a right-click on any sticker adds it or takes it out. 整理常用 changes several in a row.
+- Point at a sticker to read its name and what it tells the agent.
+- Open the panel and type to search: the word, its pinyin or initials (`sx` finds 上线), some English (`deploy`), or the meaning. Enter sends the first one.
+- The first row, 常用, holds the eight you send most. Drag a sticker into a slot and it stays there, marked with a dot; a right-click pins or unpins it too.
+- Type a few characters in the message box, such as `ok` or `fa`, and the matching stickers show above it. A click or Tab sends one instead; Enter sends your text as always.
 - To send a sticker with text, type first: when the message box is not empty, a click puts the sticker in it, and both go out when you send. There it shows as a few lines of text. A new session that has not started yet works the same way.
 - The panel takes its colours from your OpenCode theme. The pictures show Daruma Lime from [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma), made for the same character.
 - In the terminal a sticker shows as its word.
@@ -102,7 +104,7 @@ Say you are leaving. The agent carries on, and what needs your yes waits.
 
 ## Privacy
 
-The conversation holds only the word, so no picture goes to the model. The plugin adds a short list of the meanings to the instructions of each main session. Your 常用 row stays on your computer. It asks for `server-write` because it needs that to send a sticker with one click.
+The conversation holds only the word, so no picture goes to the model. The plugin adds a short list of the meanings to the instructions of each main session. Your 常用 row and how often you send each sticker stay on your computer. It asks for `server-write` because it needs that to send a sticker with one click.
 
 <a id="change"></a>
 
@@ -111,7 +113,7 @@ The conversation holds only the word, so no picture goes to the model. The plugi
 Clone the repository, run `bun install`, and add the folder's absolute path to `plugins` in `~/.config/opencode/opencode.jsonc` in place of the installed one.
 
 1. Put a GIF in `gui/images/`, named after the sticker. `node sync.mjs <folder>` copies a whole folder in.
-2. Add its line to `gui/stickers.ts`. `meaning` is the short text in the picker; `detail` replaces it for the agent where that needs more. `about` marks the ones that ask a question, say whether you are around, or are only a reply. The order is the order in the picker, eight to a row.
+2. Add its line to `gui/stickers.ts`. `meaning` is the short text in the picker; `detail` replaces it for the agent where that needs more. `about` marks the ones that ask a question, say whether you are around, or are only a reply. The order is the order in the picker, eight to a row. Its pinyin and other names for the search go in `gui/search.ts`.
 3. Run `bun test` and `bun run typecheck`, then `opencode reload`, and click **Enable** in the desktop app.
 
 ## License

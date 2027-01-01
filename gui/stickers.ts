@@ -86,7 +86,7 @@ export const stickers: Sticker[] = [
 ]
 
 export type Tab = (typeof text.tabs)[number][0]
-export type Section = { id: Exclude<Sticker["group"], "hidden"> | "common"; title: string; items: Sticker[] }
+export type Section = { id: Exclude<Sticker["group"], "hidden"> | "common" | "found"; title: string; items: Sticker[] }
 
 export const src = (name: string) => `images/${name}.gif`
 
@@ -103,24 +103,51 @@ export function inline(text: string, caret: number, word: string) {
   return `${before && !before.endsWith("\n") ? "\n" : ""}${fence(word)}${text.slice(caret).startsWith("\n") ? "" : "\n"}`
 }
 
-export const toggled = (common: string[], name: string) => common.includes(name) ? common.filter(one => one !== name) : [...common, name]
+/** How often each sticker was sent from here, by name. */
+export type Used = Record<string, number>
+/** The stickers the user put in a slot of 常用, by slot. */
+export type Pins = Record<number, string>
 
-/** What 常用 holds until the user changes it: the ones clicked most. */
+/** What 常用 starts with. They count as used a few times already, so that one click on another does not push them out. */
 export const usual = ["ok", "approve", "thisone", "status", "readback", "ship", "launch", "save"]
+const HEAD_START = 10
 
-/** Everything the picker scrolls through, top to bottom. A common one leaves its group, except while organising, so that nothing moves under the pointer. */
-export function sections(common: string[], organising = false): Section[] {
-  const items = common.flatMap(wanted => stickers.find(({ name, group }) => name === wanted && group !== "hidden") ?? [])
-  const groups = text.groups.map(([id, title]) => ({
-    id, title, items: stickers.filter(sticker => sticker.group === id && (organising || !items.includes(sticker))),
-  }))
-  return [{ id: "common" as const, title: text.common, items }, ...groups].filter(({ items }) => items.length)
+/** The one row of 常用: a pinned sticker stays in its slot, the most used fill the others. */
+export function slots(pins: Pins, used: Used): string[] {
+  const shown = stickers.filter(({ group }) => group !== "hidden").map(({ name }) => name)
+  const pinned = Object.values(pins)
+  const count = (name: string) => (used[name] ?? 0) + (usual.includes(name) ? HEAD_START : 0)
+  const rest = [...new Set([...usual, ...shown])].filter(name => shown.includes(name) && !pinned.includes(name)).sort((a, b) => count(b) - count(a))
+  return Array.from({ length: size.columns }, (_, slot) => shown.includes(pins[slot] ?? "") ? pins[slot]! : rest.shift()!)
+}
+
+export const unpin = (pins: Pins, name: string): Pins => Object.fromEntries(Object.entries(pins).filter(([, pinned]) => pinned !== name))
+
+/** Puts a sticker in a slot for good: its own by default, or the last free one. A sticker pinned there already takes the slot it came from, or a free one. */
+export function pin(pins: Pins, common: string[], name: string, slot?: number): Pins {
+  const next = unpin(pins, name)
+  const from = common.indexOf(name)
+  const free = common.findLastIndex((_, index) => !next[index] && index !== slot)
+  const to = slot ?? (from >= 0 ? from : free >= 0 ? free : common.length - 1)
+  const moved = next[to]
+  const aside = from >= 0 ? from : free
+  if (moved && aside >= 0) next[aside] = moved
+  next[to] = name
+  return next
+}
+
+/** Everything the picker scrolls through, top to bottom. A common one leaves its group. */
+export function sections(common: string[]): Section[] {
+  const items = common.flatMap(name => find(name) ?? [])
+  return [{ id: "common", title: text.common, items }, ...text.groups.map(([id, title]) => ({
+    id, title, items: stickers.filter(sticker => sticker.group === id && !items.includes(sticker)),
+  }))].filter(({ items }) => items.length) as Section[]
 }
 
 /** One line of the picker; the first of a section carries its title. */
-export type Row = { id: Section["id"]; title?: string; items: Sticker[] }
+export type Row = Omit<Section, "title"> & { title?: string }
 
-export const rows = (common: string[], organising = false): Row[] => sections(common, organising).flatMap(({ id, title, items }) =>
+export const rows = (list: Row[]): Row[] => list.flatMap(({ id, title, items }) =>
   Array.from({ length: Math.ceil(items.length / size.columns) }, (_, line) => ({
     id, title: line ? undefined : title, items: items.slice(line * size.columns, (line + 1) * size.columns),
   })))
@@ -137,6 +164,14 @@ export const tops = (list: Row[]) => {
     top += size.row + (title ? signHeight(index) : 0)
     return start
   })
+}
+
+/** The slot of 常用 that a sticker dragged this far from its place is over. */
+export function slotAt(list: Row[], index: number, column: number, x: number, y: number): number | undefined {
+  const starts = tops(list)
+  const top = (row: number) => starts[row]! + (list[row]!.title ? signHeight(row) : 0)
+  const slot = Math.round(column + x / size.cell)
+  return slot >= 0 && slot < size.columns && Math.abs(top(index) + y - top(0)) <= size.row / 2 ? slot : undefined
 }
 
 /** The tab for a scroll offset: the group one row down. Lower than that, a group of one row would light the next tab. */

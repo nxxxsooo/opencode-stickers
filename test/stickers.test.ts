@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
-import { fence, find, inline, pastOf, rowOf, rows, sections, stickers, tabAt, toggled, tops, usual } from "../gui/stickers.ts"
+import { search, suggest } from "../gui/search.ts"
+import { fence, find, inline, pastOf, pin, rowOf, rows, sections, slotAt, slots, stickers, tabAt, tops, unpin, usual, type Pins, type Used } from "../gui/stickers.ts"
 import { size } from "../gui/panel-tokens"
 import { instruction } from "../src/instruction.ts"
 
@@ -57,17 +58,45 @@ test("the repository stickers share one rule for a messy state, and each stops w
   for (const part of ["commit them first, without asking", "提交 ends at the push", "Never throw changes away", "in plain words"]) expect(rule).toContain(part)
 })
 
-test("the picker leads with the common ones, which the user can change", () => {
-  expect(sections(usual).map(({ id }) => id)).toEqual(["common", "decide", "ask", "do", "chat", "folded"])
-  expect(sections(usual)[0]?.items.map(({ word }) => word)).toEqual(["OK", "可以", "这个好", "进度", "回读", "发", "上线", "保存"])
-  const mine = ["doge", "gone", "ok"].reduce(toggled, usual)
-  expect(sections(mine)[0]?.items.map(({ word }) => word)).toEqual(["可以", "这个好", "进度", "回读", "发", "上线", "保存", "狗头"])
-  expect(sections(mine)[1]?.items[0]?.word).toBe("OK")
-  expect(sections([])[0]?.id).toBe("decide")
+const words = (list: { word: string }[]) => list.map(({ word }) => word)
+
+test("常用 starts with the usual eight, then follows the clicks", () => {
+  const named = (used: Used, pins: Pins = {}) => slots(pins, used)
+  expect(named({})).toEqual(usual)
+  expect(named({ doge: 3 })).toEqual(usual)
+  expect(named({ doge: 30, save: 2 })).toEqual(["doge", "save", "ok", "approve", "thisone", "status", "readback", "ship"])
+  expect(named({ speechless: 99, gone: 99 })).toEqual(usual)
+})
+
+test("a pinned sticker keeps its slot, whatever the clicks say", () => {
+  const pins = pin({}, slots({}, {}), "doge", 1)
+  expect(pins).toEqual({ 1: "doge" })
+  expect(slots(pins, { why: 99 })).toEqual(["why", "doge", "ok", "approve", "thisone", "status", "readback", "ship"])
+  expect(slots(unpin(pins, "doge"), {})).toEqual(usual)
+})
+
+test("pinning never loses another pin: they swap, or it moves to a free slot", () => {
+  const first = pin(pin({}, usual, "ok", 0), usual, "doge", 1)
+  expect(pin(first, slots(first, {}), "doge", 0)).toEqual({ 0: "doge", 1: "ok" })
+  expect(Object.values(pin(first, slots(first, {}), "why", 0)).sort()).toEqual(["doge", "ok", "why"])
+  expect(pin({}, usual, "ship")).toEqual({ 5: "ship" })
+  expect(pin({}, usual, "doge")).toEqual({ 7: "doge" })
+  const full = Object.fromEntries(usual.map((name, slot) => [slot, name]))
+  expect(pin(full, usual, "doge", 2)[2]).toBe("doge")
+})
+
+test("a dragged sticker lands in the slot of 常用 it is over, and nowhere else", () => {
+  const list = rows(sections(usual))
+  const ask = rowOf(list, "ask")
+  const up = tops(list)[0]! - tops(list)[ask]!
+  expect(slotAt(list, 0, 2, 72 * 3 + 20, 10)).toBe(5)
+  expect(slotAt(list, ask, 4, -72 * 3, up)).toBe(1)
+  expect(slotAt(list, ask, 4, -72 * 3, up + 72)).toBeUndefined()
+  expect(slotAt(list, ask, 4, -72 * 5, up)).toBeUndefined()
 })
 
 test("the list holds every sticker once, eight to a row", () => {
-  const list = rows(usual)
+  const list = rows(sections(usual))
   const shown = list.flatMap(({ items }) => items)
   const all = stickers.filter(({ group }) => group !== "hidden")
   expect(shown.length).toBe(all.length)
@@ -76,15 +105,39 @@ test("the list holds every sticker once, eight to a row", () => {
   expect(list.flatMap(({ title }) => title ?? [])).toEqual(["常用", "决定", "提问", "动手", "聊天", "更多"])
 })
 
-test("while organising, the groups keep the common ones, so nothing moves", () => {
-  const groups = (common: string[]) => sections(common, true).slice(1)
-  expect(groups(usual).flatMap(({ items }) => items)).toEqual(stickers.filter(({ group }) => group !== "hidden"))
-  expect(groups(toggled(usual, "why"))).toEqual(groups(usual))
+test("the search takes the word, pinyin, initials, other names and the meaning", () => {
+  const first = (query: string) => search(query, {}, true)[0]?.word
+  for (const query of ["上线", "shangxian", "sx", "部署", "deploy", " SX "]) expect(first(query)).toBe("上线")
+  expect(first("fa")).toBe("发")
+  expect(first("并排")).toBe("多做几个")
+  expect(first("提 pr")).toBe("提 PR")
+  expect(first("666")).toBe("666")
+  expect(search("没有这个", {}, true)).toEqual([])
+  expect(search(" ", {}, true)).toEqual([])
+  expect(words(search("无语", {}, true))).toEqual(["无语"])
 })
 
+test("equal matches come most used first", () => {
+  expect(first2("好", { fine: 1, mydone: 9 })).toEqual(["OK", "好的"])
+  expect(words(search("重", { restart: 2 }, true)).slice(0, 2)).toEqual(["重启", "重试"])
+})
+const first2 = (query: string, used: Used) => words(search(query, used, false)).slice(0, 2)
+
+test("every sticker in the picker can be typed: no two share a pinyin or another name", () => {
+  for (const sticker of stickers) if (sticker.group !== "hidden") expect(search(sticker.word, {}, false)[0]).toBe(sticker)
+})
+
+test("a short draft brings up stickers, a sentence does not", () => {
+  expect(words(suggest("ok", {}))[0]).toBe("OK")
+  expect(words(suggest("continue", {}))).toEqual(["继续"])
+  expect(words(suggest("发吧", {}))[0]).toBe("发")
+  expect(words(suggest("zhuang", {}))[0]).toBe("装")
+  expect(suggest("好", {}).length).toBeLessThanOrEqual(4)
+  for (const draft of ["", " ", "a", "1", "/status", "标题再改短一点，然后继续", "ok\n发", fence("发")]) expect(suggest(draft, {})).toEqual([])
+})
 test("the tab follows the scroll, down to the short groups at the end", () => {
-  for (const common of [usual, ["doge", "save"], []]) {
-    const list = rows(common)
+  for (const common of [usual, slots({ 0: "doge" }, { why: 50, how: 50 })]) {
+    const list = rows(sections(common))
     const seen = Array.from({ length: 200 }, (_, step) => tabAt(list, step * 10))
     expect(seen.filter((tab, step) => tab !== seen[step - 1])).toEqual(["home", "ask", "do", "chat"])
     expect(rowOf(list, "home")).toBe(0)
@@ -94,17 +147,17 @@ test("the tab follows the scroll, down to the short groups at the end", () => {
 })
 
 test("a tab that was clicked stays lit, even when its group is one row", () => {
-  const list = rows(usual)
+  const list = rows(sections(usual))
   for (const tab of ["home", "ask", "do", "chat"] as const) expect(tabAt(list, tops(list)[rowOf(list, tab)]! - size.panelPad)).toBe(tab)
 })
 
 test("a tab scrolls past its group first, so that the group lands at the top", () => {
-  const list = rows(usual)
+  const list = rows(sections(usual))
   expect(pastOf(list, rowOf(list, "ask"))).toBeGreaterThan(rowOf(list, "ask"))
   expect(pastOf(list, rowOf(list, "chat"))).toBe(list.length - 1)
 })
 
 test("a hidden sticker still shows in an old message, never in the picker", () => {
   expect(find("无语（旧）")?.name).toBe("speechless")
-  expect(sections(["speechless"]).map(({ id }) => id)).not.toContain("common")
+  expect(slots({ 0: "speechless" }, {})).toEqual(usual)
 })
