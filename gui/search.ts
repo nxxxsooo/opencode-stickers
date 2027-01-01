@@ -35,6 +35,7 @@ const spoken: Record<string, [pinyin: string, ...others: string[]]> = {
   teach: ["jiao wo", "teach"],
   commit: ["ti jiao", "commit", "push"],
   pr: ["ti pr", "pull request"],
+  merge: ["he bing", "merge", "合进去"],
   ship: ["fa", "ship", "release", "publish", "发布"],
   launch: ["shang xian", "deploy", "launch", "部署"],
   promote: ["xuan chuan", "promote"],

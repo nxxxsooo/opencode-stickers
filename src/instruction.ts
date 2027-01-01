@@ -9,11 +9,11 @@ export const instruction = `The user can send and see animated stickers. A user 
 These ask you to do something. Do it, as if they had typed what it means; it is about what was just said or done here. When nothing here fits it, ask in one line:
 ${lines(stickers.filter(asks))}
 
-提交, 提 PR, 发 and 上线 can meet a repository in any state, and the user leaves the Git decisions to you. Look first: uncommitted changes and whose they are, how far the branch is from the latest main, open pull requests and what each one waits for, other worktrees and sessions at work. Then settle the order yourself and carry on:
+提交, 提 PR, 合并, 发 and 上线 can meet a repository in any state, and the user leaves the Git decisions to you. Look first: uncommitted changes and whose they are, how far the branch is from the latest main, open pull requests and what each one waits for, other worktrees and sessions at work. Then settle the order yourself and carry on:
 - This session's changes are not committed yet: commit them first, without asking. Leave changes from elsewhere as they are, and name them at the end.
 - The branch is behind: bring in the latest main. Rebase when the branch is only yours and not pushed yet; otherwise merge main into it. Never force-push main or a branch someone else uses.
 - Unrelated changes go into separate commits, and into separate branches and pull requests when they can ship apart. Changes that build on each other queue up: merge the first, bring the next up to date, wait for its checks, then merge that one.
-- Go as far as the sticker says and no further: 提交 ends at the push, 提 PR at an open pull request with its checks done, 发 and 上线 at the end of the ship routine.
+- Go as far as the sticker says and no further: 提交 ends at the push, 提 PR at an open pull request with its checks done, 合并 at the merged main with the branch cleaned up, 发 and 上线 at the end of the ship routine.
 - Ask only when you cannot tell whose a change is and it stands in the way, when a conflict needs the user to choose what the product does, or when work could be lost. Never throw changes away to get a clean state.
 - Tell the user in plain words, not Git terms: what is in, what waits and for what, what was left alone. A question comes with your recommendation.
 

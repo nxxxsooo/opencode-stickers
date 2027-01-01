@@ -51,9 +51,9 @@ test("each sticker is explained under the heading that says how to take it", () 
 })
 
 test("the repository stickers share one rule for a messy state, and each stops where it says", () => {
-  const rule = instruction.split("\n\n").find(part => part.startsWith("提交, 提 PR, 发 and 上线"))!
-  for (const word of ["提交", "提 PR", "发", "上线"]) expect(instruction).toContain(`- ${word}：`)
-  for (const part of ["commit them first, without asking", "提交 ends at the push", "Never throw changes away", "in plain words"]) expect(rule).toContain(part)
+  const rule = instruction.split("\n\n").find(part => part.startsWith("提交, 提 PR, 合并, 发 and 上线"))!
+  for (const word of ["提交", "提 PR", "合并", "发", "上线"]) expect(instruction).toContain(`- ${word}：`)
+  for (const part of ["commit them first, without asking", "提交 ends at the push", "合并 at the merged main", "Never throw changes away", "in plain words"]) expect(rule).toContain(part)
 })
 
 const words = (list: { word: string }[]) => list.map(({ word }) => word)
