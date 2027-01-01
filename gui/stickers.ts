@@ -8,6 +8,7 @@ export const stickers: Sticker[] = [
   { name: "approve", word: "可以", group: "decide", meaning: "批准，直接动手" },
   { name: "thisone", word: "这个好", group: "decide", meaning: "就用刚给的这版，接着往下做", detail: "就用刚给的这版接着做；如果并排给了几个、分不清是哪个，先用一句话问" },
   { name: "continue", word: "继续", group: "decide", meaning: "接着做，不用停" },
+  { name: "now", word: "现在就干", group: "decide", meaning: "别等以后，现在就开始，一口气做完", detail: "刚说到的事里，原本打算以后再做、排在后面或分几期的，现在就开始，一口气做完，不再排期。真卡在别人、时间或条件上的，说清卡在哪，其余照做。发消息、花钱、删东西和发布照旧等我确认。分不清是哪件，先用一句话问" },
   { name: "next", word: "下一件", group: "decide", meaning: "这件先到这，接着做清单里的下一件", detail: "手上这件先到这，没收尾的用一句话记下；接着做清单里或之前说过、还没做的下一件，先说一句是哪件，再动手。等我确认的事不算批准。分不清先做哪件，用一句话问；没有剩下的就直说，别自己找活" },
   { name: "mydone", word: "我弄好了", group: "decide", meaning: "我这边做完了，你去查，然后接着做", detail: "我这边做完了，你先去核实，再接着做" },
   { name: "settled", word: "定了", group: "decide", about: "reply", meaning: "就按这个，不再改" },

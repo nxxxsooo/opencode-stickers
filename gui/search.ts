@@ -6,6 +6,7 @@ const spoken: Record<string, [pinyin: string, ...others: string[]]> = {
   approve: ["ke yi", "批准", "yes"],
   thisone: ["zhe ge hao", "选这个"],
   continue: ["ji xu", "continue", "go on", "接着"],
+  now: ["xian zai jiu gan", "now", "马上", "开干"],
   next: ["xia yi jian", "next"],
   mydone: ["wo nong hao le", "i did", "弄好了"],
   settled: ["ding le", "final"],
