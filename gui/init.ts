@@ -1,7 +1,8 @@
 import plugin from "@opencode/plugin"
 import ui from "@opencode/ui"
+import { addHint } from "./hint"
 import { addPicker } from "./panel"
-import { fence, find, inline, src, type Sticker } from "./stickers"
+import { fence, find, inline, src, type Sticker, type Used } from "./stickers"
 
 const SHOWN = 120
 
@@ -10,6 +11,7 @@ export default plugin.defineWindow(ctx => {
   const Composer = ctx.GetService("Composer")
   const Popover = ctx.GetService("Popover")
   const Toast = ctx.GetService("Toast")
+  const used = ctx.GetService("Store").Value<Used>("used", {})
 
   ctx.AddCodeBlock({
     id: "sticker",
@@ -30,14 +32,16 @@ export default plugin.defineWindow(ctx => {
     Composer.Focus()
   }
 
-  async function send({ word }: Sticker, sessionId?: string) {
+  async function send({ name, word }: Sticker, sessionId?: string) {
     Popover.Close()
+    used.Set({ ...used.Get(), [name]: (used.Get()[name] ?? 0) + 1 })
     if (!sessionId || !Composer.IsEmpty()) return insert(word)
     const response = await Server.RequestAsync("POST", `/api/session/${encodeURIComponent(sessionId)}/prompt`, { text: fence(word) })
     if (!response.ok) Toast.Show({ title: "Could not send the sticker", variant: "error" })
   }
 
-  const openPicker = addPicker(ctx, send)
+  const openPicker = addPicker(ctx, used, send)
+  addHint(ctx, used, send)
 
   ctx.AddSlot({
     id: "button",
