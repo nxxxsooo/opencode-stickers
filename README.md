@@ -96,6 +96,7 @@ Say you are leaving. The agent carries on, and what needs your yes waits.
 - Open the panel and type to search: the word, its pinyin or initials (`sx` finds 上线), some English (`deploy`), or the meaning. Enter sends the first one.
 - The first row, 常用, holds the eight you send most. Drag a sticker into a slot and it stays there, marked with a dot; a right-click pins or unpins it too.
 - Type a few characters in the message box, such as `ok` or `fa`, and the matching stickers show above it. A click or Tab sends one instead; Enter sends your text as always.
+- In a longer message, a sticker word on a line of its own does the same, say `ok` under a quote: a click or Tab swaps that line for the sticker, and the rest stays.
 - To send a sticker with text, type first: when the message box is not empty, a click puts the sticker in it, and both go out when you send. There it shows as a few lines of text. A new session that has not started yet works the same way.
 - The panel takes its colours from your OpenCode theme. The pictures show Daruma Lime from [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma), made for the same character.
 - In the terminal a sticker shows as its word.

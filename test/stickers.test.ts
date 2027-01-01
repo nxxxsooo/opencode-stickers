@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { search, suggest } from "../gui/search.ts"
+import { lineAt, search, suggest } from "../gui/search.ts"
 import { fence, find, inline, pastOf, pin, rowOf, rows, sections, slotAt, slots, stickers, tabAt, tops, unpin, usual, type Pins, type Used } from "../gui/stickers.ts"
 import { size } from "../gui/panel-tokens"
 import { instruction } from "../src/instruction.ts"
@@ -138,7 +138,18 @@ test("a short draft brings up stickers, a sentence does not", () => {
   expect(words(suggest("发吧", {}))[0]).toBe("发")
   expect(words(suggest("zhuang", {}))[0]).toBe("装")
   expect(suggest("好", {}).length).toBeLessThanOrEqual(4)
-  for (const draft of ["", " ", "a", "1", "/status", "标题再改短一点，然后继续", "ok\n发", fence("发")]) expect(suggest(draft, {})).toEqual([])
+  for (const draft of ["", " ", "a", "1", "/status", "标题再改短一点，然后继续", fence("发")]) expect(suggest(draft, {})).toEqual([])
+})
+
+test("a line of its own in a longer draft brings up the stickers it says in full", () => {
+  const quote = "> 旧的那版我建议删掉。\n\n"
+  for (const [line, word] of [["ok", "OK"], ["jixu", "继续"], ["发吧", "发"], ["好", "OK"], [" 可以 ", "可以"]]) expect(words(suggest(quote + line, {}))[0]).toBe(word!)
+  for (const line of ["", "这", "不", "ch", "可以优化一次", "> ok", "那就，继续"]) expect(suggest(quote + line, {})).toEqual([])
+  const between = `${quote}ok\n\n> 第二条`
+  expect(words(suggest(between, {}, quote.length + 2))[0]).toBe("OK")
+  expect(lineAt(between, quote.length + 2)).toEqual({ start: quote.length, stop: quote.length + 2 })
+  expect(suggest(between, {})).toEqual([])
+  expect(lineAt("\nok\n好", 0)).toEqual({ start: 0, stop: 0 })
 })
 test("the tab follows the scroll, down to the short groups at the end", () => {
   for (const common of [usual, slots({ 0: "doge" }, { why: 50, how: 50 })]) {
@@ -148,6 +159,13 @@ test("the tab follows the scroll, down to the short groups at the end", () => {
     expect(rowOf(list, "home")).toBe(0)
     expect(list[rowOf(list, "do")]?.title).toBe("动手")
     expect(list[rowOf(list, "chat")]?.title).toBe("聊天")
+
+test("a sticker already in the draft brings up nothing, the line after it does", () => {
+  const draft = `先改标题\n${fence("继续")}\n`
+  expect(suggest(draft, {}, draft.indexOf("继续") + 2)).toEqual([])
+  expect(words(suggest(`${draft}ok`, {}))[0]).toBe("OK")
+})
+
   }
 })
 

@@ -1,4 +1,4 @@
-import { stickers, type Sticker, type Used } from "./stickers.ts"
+import { stickers, type Line, type Sticker, type Used } from "./stickers.ts"
 
 /** What else a sticker answers to, by name: its pinyin, a syllable at a time, then other ways to say it. */
 const spoken: Record<string, [pinyin: string, ...others: string[]]> = {
@@ -112,12 +112,26 @@ export function search(query: string, used: Used, meanings: boolean): Sticker[] 
   }).sort((a, b) => a.rank - b.rank || (used[b.sticker.name] ?? 0) - (used[a.sticker.name] ?? 0)).map(({ sticker }) => sticker)
 }
 
+const says = (sticker: Sticker, query: string) => entries.some(entry => entry.sticker === sticker && fit(entry, query.toLowerCase()) === 0)
+
 const HINTS = 4
 const SHORT = 8
 
-/** The stickers for a whole draft of a few characters; none once it is a sentence. */
-export function suggest(draft: string, used: Used): Sticker[] {
-  const typed = draft.trim()
+/** The line the caret is on, when the draft has more than that line; none inside a code block, where a sticker already sits. */
+export function lineAt(draft: string, caret: number): Line | undefined {
+  if (!draft.trim().includes("\n")) return
+  const start = draft.slice(0, caret).lastIndexOf("\n") + 1
+  const end = draft.indexOf("\n", caret)
+  const stop = end < 0 ? draft.length : end
+  const fences = draft.slice(0, start).match(/^\s*```/gm)?.length ?? 0
+  return fences % 2 ? undefined : { start, stop }
+}
+
+/** The stickers for a whole draft of a few characters, or for a line of its own in a longer one. Such a line has to say the sticker in full: most lines only start like one. */
+export function suggest(draft: string, used: Used, caret = draft.length): Sticker[] {
+  const line = lineAt(draft, caret)
+  const typed = (line ? draft.slice(line.start, line.stop) : draft).trim()
   if (typed.length > SHORT || typed.includes("\n") || /^[a-z0-9]$/i.test(typed)) return []
-  return search(typed.replace(/[吧了啊。.!！]+$/, "") || typed, used, false).slice(0, HINTS)
+  const said = typed.replace(/[吧了啊。.!！]+$/, "") || typed
+  return search(said, used, false).filter(sticker => !line || says(sticker, said)).slice(0, HINTS)
 }

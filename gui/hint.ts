@@ -1,22 +1,24 @@
 import ui from "@opencode/ui"
 import { color, font, size, text } from "./panel-tokens"
-import { suggest } from "./search"
-import { src, type Sticker, type Used } from "./stickers"
+import { lineAt, suggest } from "./search"
+import { src, type Line, type Sticker, type Used } from "./stickers"
 
 // In seconds.
 const FRAME = 0.03
 
-/** Above the message box: the stickers that say what a short draft says. A click or Tab sends one in place of the draft. */
-export function addHint(ctx: WindowContext, used: StoreValue<Used>, send: (sticker: Sticker, sessionId?: string) => Promise<void>) {
+/** Above the message box: the stickers that say what a short draft says, or a line of its own in a longer one. A click or Tab sends one in place of the draft, or puts it in place of the line. */
+export function addHint(ctx: WindowContext, used: StoreValue<Used>, send: (sticker: Sticker, sessionId?: string, line?: Line) => Promise<void>) {
   const Composer = ctx.GetService("Composer")
   const draft = ctx.GetService("Store").Memory("draft", "")
   let session: string | undefined
 
   Composer.TextChanged.Connect(typed => draft.Set(typed))
 
-  const hits = () => suggest(draft.Get(), used.Get())
+  const hits = () => suggest(draft.Get(), used.Get(), Composer.Selection().stop)
 
   async function take(sticker: Sticker, sessionId?: string) {
+    const line = lineAt(Composer.Text(), Composer.Selection().stop)
+    if (line) return send(sticker, sessionId, line)
     Composer.SetText("")
     draft.Set("")
     // The message box counts as empty only once it has drawn.

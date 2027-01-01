@@ -105,6 +105,9 @@ export function inline(text: string, caret: number, word: string) {
   return `${before && !before.endsWith("\n") ? "\n" : ""}${fence(word)}${text.slice(caret).startsWith("\n") ? "" : "\n"}`
 }
 
+/** Where a line of the draft starts and stops. */
+export type Line = { start: number; stop: number }
+
 /** How often each sticker was sent from here, by name. */
 export type Used = Record<string, number>
 /** The stickers the user put in a slot of 常用, by slot. */
