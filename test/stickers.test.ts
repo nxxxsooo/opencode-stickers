@@ -32,15 +32,13 @@ test("no two stickers answer to the same word", () => {
   expect(new Set(words).size).toBe(words.length)
 })
 
-test("the instruction explains every sticker with a meaning and offers the assistant the others", () => {
-  expect(instruction).toContain(fence("收到"))
+test("the instruction explains every sticker with a meaning and offers the assistant all of them", () => {
   for (const { word, group, meaning, detail } of stickers) if (!["chat", "folded", "hidden"].includes(group) || meaning) {
     expect(meaning).toBeTruthy()
     expect(instruction).toContain(`- ${word}：${detail ?? meaning}`)
   }
   const offered = instruction.match(/^Words: (.*)$/m)![1]!.split("、")
-  for (const word of ["OK", "收到", "GET", "狗头", "真棒"]) expect(offered).toContain(word)
-  for (const word of ["sudo", "发", "上线", "给我看", "交接", "记住", "怎么办", "为什么", "去睡了", "我回来了", "加上", "快一点", "提交", "下一件", "无语（旧）"]) expect(offered).not.toContain(word)
+  expect(offered).toEqual(words(stickers.filter(({ group }) => group !== "hidden")))
 })
 
 test("each sticker is explained under the heading that says how to take it", () => {
