@@ -58,6 +58,14 @@ test("the repository stickers share one rule for a messy state, and each stops w
 
 const words = (list: { word: string }[]) => list.map(({ word }) => word)
 
+test("the assistant asks for replies only in words that have a sticker", () => {
+  const rule = instruction.split("\n\n").find(part => part.startsWith("When you ask the user to reply with a word"))!
+  const words = rule.match(/\p{Script=Han}+/gu)!
+  expect(words.length).toBeGreaterThan(0)
+  for (const word of words) expect(instruction).toContain(`- ${word}：`)
+  expect(instruction).toContain("Suggest a new sticker only when the need keeps coming back")
+})
+
 test("常用 starts with the usual eight, then follows the clicks", () => {
   const named = (used: Used, pins: Pins = {}) => slots(pins, used)
   expect(named({})).toEqual(usual)

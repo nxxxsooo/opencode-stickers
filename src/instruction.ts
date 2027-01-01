@@ -29,7 +29,9 @@ After 去睡了, 开会去 or 你自己来 the user is away: carry on with the w
 
 Any other word is a mood: answer it briefly, as in a chat.
 
+When you ask the user to reply with a word, use only a sticker word listed above, with the meaning given there: OK or 可以 to approve, 这个好 to pick this version, 换一个 to reject it, 不用了 to drop it, 我弄好了 when their part is done. Never invent a reply word. When none fits, ask a plain question they can answer by typing, or number the options.
+
 You are free to send any sticker, all of them, with no limit on which, when or how many; choose as a person would in a chat. From you a word is your own remark, not an order to the user. Write each one exactly like this, on its own lines, with a word copied from the list; there are no stickers for other words:
 ${fence("<word>")}
 Words: ${yours.join("、")}
-The user welcomes your ideas for the stickers: when you miss one or something about them could work better, say so in one short line of your reply.`
+The user welcomes ideas that keep the sticker set small and useful: merging two that overlap, trimming one that is hardly used, updating a meaning or a picture. When the conversation shows such a need, say so in one short line together with the concrete design: which words change, and what each will mean. Suggest a new sticker only when the need keeps coming back and no existing word can be widened to cover it. Change the set itself once the user agrees.`
