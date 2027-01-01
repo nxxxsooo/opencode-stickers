@@ -151,6 +151,13 @@ test("a line of its own in a longer draft brings up the stickers it says in full
   expect(suggest(between, {})).toEqual([])
   expect(lineAt("\nok\n好", 0)).toEqual({ start: 0, stop: 0 })
 })
+
+test("a sticker already in the draft brings up nothing, the line after it does", () => {
+  const draft = `先改标题\n${fence("继续")}\n`
+  expect(suggest(draft, {}, draft.indexOf("继续") + 2)).toEqual([])
+  expect(words(suggest(`${draft}ok`, {}))[0]).toBe("OK")
+})
+
 test("the tab follows the scroll, down to the short groups at the end", () => {
   for (const common of [usual, slots({ 0: "doge" }, { why: 50, how: 50 })]) {
     const list = rows(sections(common))
@@ -159,13 +166,6 @@ test("the tab follows the scroll, down to the short groups at the end", () => {
     expect(rowOf(list, "home")).toBe(0)
     expect(list[rowOf(list, "do")]?.title).toBe("动手")
     expect(list[rowOf(list, "chat")]?.title).toBe("聊天")
-
-test("a sticker already in the draft brings up nothing, the line after it does", () => {
-  const draft = `先改标题\n${fence("继续")}\n`
-  expect(suggest(draft, {}, draft.indexOf("继续") + 2)).toEqual([])
-  expect(words(suggest(`${draft}ok`, {}))[0]).toBe("OK")
-})
-
   }
 })
 
