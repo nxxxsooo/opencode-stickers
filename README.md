@@ -12,7 +12,7 @@ English · [简体中文](README.zh-CN.md)
 **Stop prompting. Send a sticker.**<br>
 One click and your agent gets to work. It sends one back when it's done.
 
-81 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
+83 animated stickers for the OpenCode desktop app, starring the character from [mjshao.fun](https://mjshao.fun/identity). The words on them are Chinese.
 
 [Install](#install) · [Prompt library](#prompts) · [What they do](#what) · [Everyday use](#use) · [Privacy](#privacy) · [Change them](#change)
 
