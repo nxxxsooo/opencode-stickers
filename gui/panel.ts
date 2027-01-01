@@ -1,6 +1,6 @@
 import ui from "@opencode/ui"
 import { color, font, size, text, width } from "./panel-tokens"
-import { pastOf, rowOf, rows, src, stickers, tabAt, toggled, type Row, type Section, type Sticker, type Tab } from "./stickers"
+import { pastOf, rowOf, rows, src, stickers, tabAt, toggled, usual, type Row, type Section, type Sticker, type Tab } from "./stickers"
 
 // Long enough for the list to have drawn, in seconds.
 const FRAME = 0.03
@@ -9,19 +9,19 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
   const Popover = ctx.GetService("Popover")
   const Menu = ctx.GetService("Menu")
   const Store = ctx.GetService("Store")
-  const stars = Store.Value<string[]>("stars", [])
+  const common = Store.Value<string[]>("stars", usual)
   const tab = Store.Memory<Tab>("tab", "home")
   const jump = Store.Memory<number | null>("jump", null)
   const organising = Store.Memory("organising", false)
   const pointed = Store.Memory<string | null>("pointed", null)
 
-  const toggle = (name: string) => stars.Set(toggled(stars.Get(), name))
+  const toggle = (name: string) => common.Set(toggled(common.Get(), name))
 
   async function menu(name: string, anchorKey: string) {
-    const starred = stars.Get().includes(name)
+    const added = common.Get().includes(name)
     const picked = await Menu.OpenAsync({
-      anchorKey, label: text.starred,
-      items: [{ id: "star", title: starred ? text.remove : text.add, icon: starred ? "star-fill" : "star" }],
+      anchorKey, label: text.common,
+      items: [{ id: "star", title: added ? text.remove : text.add, icon: added ? "star-fill" : "star" }],
     })
     if (picked) toggle(name)
   }
@@ -29,12 +29,12 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
   function cell(view: View, sticker: Sticker, group: Section["id"], sessionId?: string) {
     const { name, word, meaning } = sticker
     const key = `${group}:${name}`
-    const starred = stars.Get().includes(name)
+    const added = common.Get().includes(name)
     const editing = organising.Get()
     return ui.frame({
       key, direction: "col", w: size.cell, pad: size.cellPad, gap: size.cellGap, align: "center", radius: size.cellRadius,
       hover: color.hover, press: color.press, cursor: "pointer", focusable: true, role: "button",
-      label: [word, meaning, editing ? (starred ? text.remove : text.add) : undefined].filter(Boolean).join("，"),
+      label: [word, meaning, editing ? (added ? text.remove : text.add) : undefined].filter(Boolean).join("，"),
       onPress: view.Handler(() => editing ? toggle(name) : void send(sticker, sessionId)),
       onContextMenu: view.Handler(() => { if (!editing) void menu(name, key) }),
       onHover: view.Handler(event => {
@@ -44,8 +44,8 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
     }, [
       ui.image({ src: src(name), w: size.art, h: size.art, fit: "contain" }),
       ui.row({ gap: size.starGap, align: "center" }, [
-        editing || (starred && group !== "starred")
-          ? ui.icon(starred ? "star-fill" : "star", { size: size.star, color: starred ? color.starOn : color.starOff })
+        editing
+          ? ui.icon(added ? "star-fill" : "star", { size: size.star, color: added ? color.starOn : color.starOff })
           : null,
         ui.text(word, { ...font.label, color: color.label }),
       ]),
@@ -62,10 +62,10 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
   }
 
   function list(view: View, sessionId?: string) {
-    const all = rows(stars.Get())
+    const all = rows(common.Get(), organising.Get())
     return ui.virtualList({
       key: "list", h: size.scrollMax, pad: size.panelPad, count: all.length, estimatedRowHeight: size.row,
-      version: JSON.stringify([stars.Get(), organising.Get(), sessionId]),
+      version: JSON.stringify([common.Get(), organising.Get(), sessionId]),
       rowKey: index => `row-${all[index]!.id}:${all[index]!.items[0]!.name}`,
       renderRow: index => row(view, all[index]!, index, sessionId),
       scrollToIndex: jump.Get() ?? undefined,
@@ -78,7 +78,7 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
   }
 
   async function go(next: Tab) {
-    const all = rows(stars.Get())
+    const all = rows(common.Get(), organising.Get())
     const index = rowOf(all, next)
     pointed.Set(null)
     tab.Set(next)
@@ -93,7 +93,7 @@ export function addPicker(ctx: WindowContext, send: (sticker: Sticker, sessionId
     if (organising.Get()) return text.organising
     const sticker = stickers.find(({ name }) => name === pointed.Get())
     if (sticker) return sticker.meaning ?? sticker.word
-    return stars.Get().length ? "" : text.hint
+    return common.Get().join() === usual.join() ? text.hint : ""
   }
 
   ctx.AddPopover<{ sessionId?: string }>({

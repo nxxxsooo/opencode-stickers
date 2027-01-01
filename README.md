@@ -93,7 +93,7 @@ Say you are leaving. The agent carries on, and what needs your yes waits.
 ## Everyday use
 
 - Point at a sticker to read what it tells the agent.
-- Right-click a sticker to star it. Starred ones take over the first row, 常用, which shows eight common ones until then. 整理星标 stars several in a row.
+- The first row, 常用, is yours: it starts with eight, and a right-click on any sticker adds it or takes it out. 整理常用 changes several in a row.
 - To send a sticker with text, type first: when the message box is not empty, a click puts the sticker in it, and both go out when you send. There it shows as a few lines of text. A new session that has not started yet works the same way.
 - The panel takes its colours from your OpenCode theme. The pictures show Daruma Lime from [Daruma](https://github.com/nxxxsooo/opencode-themes#opencode-daruma), made for the same character.
 - In the terminal a sticker shows as its word.
@@ -102,7 +102,7 @@ Say you are leaving. The agent carries on, and what needs your yes waits.
 
 ## Privacy
 
-The conversation holds only the word, so no picture goes to the model. The plugin adds a short list of the meanings to the instructions of each main session. Stars stay on your computer. It asks for `server-write` because it needs that to send a sticker with one click.
+The conversation holds only the word, so no picture goes to the model. The plugin adds a short list of the meanings to the instructions of each main session. Your 常用 row stays on your computer. It asks for `server-write` because it needs that to send a sticker with one click.
 
 <a id="change"></a>
 

@@ -8,12 +8,12 @@ export const color = {
   press: "surface-press",
   focus: "border-focus",
   // 分组的小彩牌，像表情里的牌子；用主题的头像色，换主题跟着变
-  group: { starred: "avatar-yellow", common: "avatar-yellow", decide: "avatar-green", ask: "avatar-blue", do: "avatar-orange", chat: "avatar-pink", folded: "avatar-cyan" },
+  group: { common: "avatar-yellow", decide: "avatar-green", ask: "avatar-blue", do: "avatar-orange", chat: "avatar-pink", folded: "avatar-cyan" },
   onGroup: "text-strong", // 浅色主题是墨字，深色主题是白字
   label: "text-base", // 表情名
   meaning: "text-base", // 底栏里的含义
-  starOn: "status-warning",
-  starOff: "icon-base", // 只在整理时出现
+  starOn: "status-warning", // 整理时，已在常用里
+  starOff: "icon-base", // 整理时，不在常用里
 } as const
 
 export const size = {
@@ -52,13 +52,12 @@ export const font = {
 
 export const text = {
   tabs: [["home", "常用"], ["ask", "提问"], ["do", "动手"], ["chat", "聊天"]],
-  starred: "星标",
   common: "常用",
   groups: [["decide", "决定"], ["ask", "提问"], ["do", "动手"], ["chat", "聊天"], ["folded", "更多"]],
-  add: "加星标",
-  remove: "取消星标",
-  organise: "整理星标",
+  add: "加到常用",
+  remove: "从常用移出",
+  organise: "整理常用",
   finish: "完成",
-  organising: "点表情加或取消星标，不会发出",
-  hint: "右键一个表情可以加星标",
+  organising: "点表情加进或移出常用，不会发出",
+  hint: "右键一个表情，可以加到常用或移出",
 } as const

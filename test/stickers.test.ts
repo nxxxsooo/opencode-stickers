@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
-import { fence, find, inline, pastOf, rowOf, rows, sections, stickers, tabAt, toggled } from "../gui/stickers.ts"
+import { fence, find, inline, pastOf, rowOf, rows, sections, stickers, tabAt, toggled, tops, usual } from "../gui/stickers.ts"
+import { size } from "../gui/panel-tokens"
 import { instruction } from "../src/instruction.ts"
 
 test("finds a sticker by word or file name", () => {
@@ -56,26 +57,34 @@ test("the repository stickers share one rule for a messy state, and each stops w
   for (const part of ["commit them first, without asking", "提交 ends at the push", "Never throw changes away", "in plain words"]) expect(rule).toContain(part)
 })
 
-test("the picker leads with the common ones until the user stars some", () => {
-  expect(sections([]).map(({ id }) => id)).toEqual(["common", "decide", "ask", "do", "chat", "folded"])
-  expect(sections([])[0]?.items.map(({ word }) => word)).toEqual(["OK", "可以", "这个好", "进度", "回读", "发", "上线", "保存"])
-  const stars = ["doge", "gone", "save"].reduce(toggled, [] as string[])
-  const [starred, decide] = sections(stars)
-  expect(starred?.items.map(({ name }) => name)).toEqual(["doge", "save"])
-  expect(decide?.title).toBe("决定")
-  expect(toggled(stars, "doge")).toEqual(["gone", "save"])
+test("the picker leads with the common ones, which the user can change", () => {
+  expect(sections(usual).map(({ id }) => id)).toEqual(["common", "decide", "ask", "do", "chat", "folded"])
+  expect(sections(usual)[0]?.items.map(({ word }) => word)).toEqual(["OK", "可以", "这个好", "进度", "回读", "发", "上线", "保存"])
+  const mine = ["doge", "gone", "ok"].reduce(toggled, usual)
+  expect(sections(mine)[0]?.items.map(({ word }) => word)).toEqual(["可以", "这个好", "进度", "回读", "发", "上线", "保存", "狗头"])
+  expect(sections(mine)[1]?.items[0]?.word).toBe("OK")
+  expect(sections([])[0]?.id).toBe("decide")
 })
 
-test("under the common ones the list holds every sticker once, eight to a row", () => {
-  const list = rows([])
-  expect(list.filter(({ id }) => id !== "common").flatMap(({ items }) => items)).toEqual(stickers.filter(({ group }) => group !== "hidden"))
+test("the list holds every sticker once, eight to a row", () => {
+  const list = rows(usual)
+  const shown = list.flatMap(({ items }) => items)
+  const all = stickers.filter(({ group }) => group !== "hidden")
+  expect(shown.length).toBe(all.length)
+  expect(new Set(shown)).toEqual(new Set(all))
   expect(Math.max(...list.map(({ items }) => items.length))).toBe(8)
   expect(list.flatMap(({ title }) => title ?? [])).toEqual(["常用", "决定", "提问", "动手", "聊天", "更多"])
 })
 
+test("while organising, the groups keep the common ones, so nothing moves", () => {
+  const groups = (common: string[]) => sections(common, true).slice(1)
+  expect(groups(usual).flatMap(({ items }) => items)).toEqual(stickers.filter(({ group }) => group !== "hidden"))
+  expect(groups(toggled(usual, "why"))).toEqual(groups(usual))
+})
+
 test("the tab follows the scroll, down to the short groups at the end", () => {
-  for (const stars of [[], ["doge", "save"]]) {
-    const list = rows(stars)
+  for (const common of [usual, ["doge", "save"], []]) {
+    const list = rows(common)
     const seen = Array.from({ length: 200 }, (_, step) => tabAt(list, step * 10))
     expect(seen.filter((tab, step) => tab !== seen[step - 1])).toEqual(["home", "ask", "do", "chat"])
     expect(rowOf(list, "home")).toBe(0)
@@ -84,13 +93,18 @@ test("the tab follows the scroll, down to the short groups at the end", () => {
   }
 })
 
+test("a tab that was clicked stays lit, even when its group is one row", () => {
+  const list = rows(usual)
+  for (const tab of ["home", "ask", "do", "chat"] as const) expect(tabAt(list, tops(list)[rowOf(list, tab)]! - size.panelPad)).toBe(tab)
+})
+
 test("a tab scrolls past its group first, so that the group lands at the top", () => {
-  const list = rows([])
+  const list = rows(usual)
   expect(pastOf(list, rowOf(list, "ask"))).toBeGreaterThan(rowOf(list, "ask"))
   expect(pastOf(list, rowOf(list, "chat"))).toBe(list.length - 1)
 })
 
 test("a hidden sticker still shows in an old message, never in the picker", () => {
   expect(find("无语（旧）")?.name).toBe("speechless")
-  expect(sections(["speechless"]).map(({ id }) => id)).not.toContain("starred")
+  expect(sections(["speechless"]).map(({ id }) => id)).not.toContain("common")
 })

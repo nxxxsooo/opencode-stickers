@@ -86,7 +86,7 @@ export const stickers: Sticker[] = [
 ]
 
 export type Tab = (typeof text.tabs)[number][0]
-export type Section = { id: Exclude<Sticker["group"], "hidden"> | "starred" | "common"; title: string; items: Sticker[] }
+export type Section = { id: Exclude<Sticker["group"], "hidden"> | "common"; title: string; items: Sticker[] }
 
 export const src = (name: string) => `images/${name}.gif`
 
@@ -103,25 +103,24 @@ export function inline(text: string, caret: number, word: string) {
   return `${before && !before.endsWith("\n") ? "\n" : ""}${fence(word)}${text.slice(caret).startsWith("\n") ? "" : "\n"}`
 }
 
-export const toggled = (stars: string[], name: string) => stars.includes(name) ? stars.filter(star => star !== name) : [...stars, name]
+export const toggled = (common: string[], name: string) => common.includes(name) ? common.filter(one => one !== name) : [...common, name]
 
-/** The first row until the user stars some: the ones clicked most. They stay in their groups too. */
-const common = ["ok", "approve", "thisone", "status", "readback", "ship", "launch", "save"]
+/** What 常用 holds until the user changes it: the ones clicked most. */
+export const usual = ["ok", "approve", "thisone", "status", "readback", "ship", "launch", "save"]
 
-/** Everything the picker scrolls through, top to bottom. */
-export function sections(stars: string[]): Section[] {
-  const named = (names: string[]) => names.flatMap(wanted => stickers.find(({ name, group }) => name === wanted && group !== "hidden") ?? [])
-  const starred = named(stars)
-  return [
-    starred.length ? { id: "starred", title: text.starred, items: starred } : { id: "common", title: text.common, items: named(common) },
-    ...text.groups.map(([id, title]) => ({ id, title, items: stickers.filter(({ group }) => group === id) })),
-  ]
+/** Everything the picker scrolls through, top to bottom. A common one leaves its group, except while organising, so that nothing moves under the pointer. */
+export function sections(common: string[], organising = false): Section[] {
+  const items = common.flatMap(wanted => stickers.find(({ name, group }) => name === wanted && group !== "hidden") ?? [])
+  const groups = text.groups.map(([id, title]) => ({
+    id, title, items: stickers.filter(sticker => sticker.group === id && (organising || !items.includes(sticker))),
+  }))
+  return [{ id: "common" as const, title: text.common, items }, ...groups].filter(({ items }) => items.length)
 }
 
 /** One line of the picker; the first of a section carries its title. */
 export type Row = { id: Section["id"]; title?: string; items: Sticker[] }
 
-export const rows = (stars: string[]): Row[] => sections(stars).flatMap(({ id, title, items }) =>
+export const rows = (common: string[], organising = false): Row[] => sections(common, organising).flatMap(({ id, title, items }) =>
   Array.from({ length: Math.ceil(items.length / size.columns) }, (_, line) => ({
     id, title: line ? undefined : title, items: items.slice(line * size.columns, (line + 1) * size.columns),
   })))
@@ -131,7 +130,7 @@ const tabOf = (id: Section["id"]): Tab => id === "ask" || id === "do" ? id : id 
 const signHeight = (index: number) => (index ? size.signTop : 0) + size.signPadY * 2 + font.heading.lineHeight + size.signBottom
 
 /** Where each row starts, from the top of the list. */
-const tops = (list: Row[]) => {
+export const tops = (list: Row[]) => {
   let top: number = size.panelPad
   return list.map(({ title }, index) => {
     const start = top
@@ -140,9 +139,9 @@ const tops = (list: Row[]) => {
   })
 }
 
-/** The tab for a scroll offset: the group a third of the way down, as the last ones are too short to reach the top. */
+/** The tab for a scroll offset: the group one row down. Lower than that, a group of one row would light the next tab. */
 export const tabAt = (list: Row[], offset: number): Tab =>
-  tabOf(list[tops(list).findLastIndex(top => top <= offset + size.scrollMax / 3)]?.id ?? "decide")
+  tabOf(list[tops(list).findLastIndex(top => top <= offset + size.row)]?.id ?? "decide")
 
 export const rowOf = (list: Row[], tab: Tab) => list.findIndex(({ id }) => tabOf(id) === tab)
 
