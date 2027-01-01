@@ -13,6 +13,7 @@ export const stickers: Sticker[] = [
   { name: "launch", word: "上线", layer: "tool", meaning: "网站部署到正式环境并核对，同 /ship", detail: "把刚说到的网站或服务部署到正式环境，同 /ship：加载 project skill，按它的 ship 流程走完全套，上线后打开线上页面核对；只管刚说的这一件" },
   { name: "save", word: "保存", layer: "tool", meaning: "收尾存档，同 /save" },
   { name: "continue", word: "继续", layer: "tool", meaning: "接着做，不用停" },
+  { name: "next", word: "下一件", layer: "tool", meaning: "这件先到这，接着做清单里的下一件", detail: "手上这件先到这，没收尾的用一句话记下；接着做清单里或之前说过、还没做的下一件，先说一句是哪件，再动手。等我确认的事不算批准。分不清先做哪件，用一句话问；没有剩下的就直说，别自己找活" },
   { name: "mydone", word: "我弄好了", layer: "tool", meaning: "我这边做完了，你去查，然后接着做", detail: "我这边做完了，你先去核实，再接着做" },
   { name: "retry", word: "重试", layer: "tool", meaning: "刚才失败的那一步再来一次" },
   { name: "restart", word: "重启", layer: "tool", meaning: "只重启刚说到的那个东西" },
