@@ -26,6 +26,7 @@ const spoken: Record<string, [pinyin: string, ...others: string[]]> = {
   outlook: ["zhan wang", "outlook", "forecast", "未来", "预期", "以后呢"],
   show: ["gei wo kan", "show", "打开看看"],
   readback: ["hui du", "check", "recheck", "readback", "检查"],
+  restate: ["fu shu", "restate", "in your own words", "重复一遍", "理解一致"],
   what: ["", "what", "没看懂", "wenhao"],
   eli5: ["shuo ren hua", "eli5"],
   advise: ["zen me ban", "advise", "ideas", "建议"],
